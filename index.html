@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA — Data Structures & Algorithms</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2eb;
+    --surface: #edeae0;
+    --card: #ffffff;
+    --ink: #1a1a14;
+    --ink2: #3a3a30;
+    --muted: #8a8a78;
+    --accent: #c84b2f;
+    --accent2: #2f6bc8;
+    --accent3: #2a9d58;
+    --border: #d8d4c8;
+    --tag-bg: #1a1a14;
+    --tag-text: #f5f2eb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Mono', monospace;
+    line-height: 1.7;
+  }
+
+ 
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 80px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: 'DSA';
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(180px, 25vw, 320px);
+    color: transparent;
+    -webkit-text-stroke: 1px var(--border);
+    letter-spacing: -0.05em;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-content { max-width: 680px; position: relative; z-index: 1; }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+    animation: slideIn 0.6s ease backwards;
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 24px;
+    animation: slideIn 0.6s 0.1s ease backwards;
+  }
+
+  .hero-title em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 14px;
+    color: var(--ink2);
+    max-width: 500px;
+    margin-bottom: 40px;
+    animation: slideIn 0.6s 0.2s ease backwards;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: slideIn 0.6s 0.3s ease backwards;
+  }
+
+  .btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 13px 28px;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 1.5px solid transparent;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--border);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--ink);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    animation: slideIn 0.6s 0.4s ease backwards;
+  }
+
+  .hero-stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .hero-stat-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+
+  section {
+    padding: 100px 80px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 60px;
+  }
+
+  .section-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 4vw, 42px);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    margin-left: 20px;
+  }
+
+
+  .structures-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .structure-card {
+    background: var(--card);
+    padding: 36px;
+    transition: background 0.2s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .structure-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .structure-card:hover { background: var(--surface); }
+  .structure-card:hover::after { transform: scaleX(1); }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--tag-bg);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 20px;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+
+  .card-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .card-complexity {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .complexity-tag {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    color: var(--ink2);
+  }
+
+  .complexity-tag.good { border-color: var(--accent3); color: var(--accent3); }
+  .complexity-tag.ok { border-color: var(--accent2); color: var(--accent2); }
+  .complexity-tag.bad { border-color: var(--accent); color: var(--accent); }
+
+
+  .algo-section { background: var(--surface); }
+
+  .algo-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .algo-table th {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 16px 20px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .algo-table td {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  .algo-table tr:last-child td { border-bottom: none; }
+
+  .algo-table tr:hover td { background: rgba(200,75,47,0.04); }
+
+  .algo-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .algo-type {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .complexity-cell {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .c-green { color: var(--accent3); }
+  .c-blue { color: var(--accent2); }
+  .c-red { color: var(--accent); }
+
+  .use-case-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 2px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink2);
+    margin: 2px;
+  }
+
+
+  .visual-section { background: var(--ink); color: var(--bg); }
+  .visual-section .section-title { color: var(--bg); }
+  .visual-section .section-num { color: var(--muted); }
+  .visual-section .section-line { background: #333; }
+
+  .visual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .visual-card {
+    background: #222;
+    border-radius: 4px;
+    padding: 32px;
+  }
+
+  .visual-card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--bg);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .visual-card-title span {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 400;
+  }
+
+ 
+  .array-viz {
+    display: flex;
+    gap: 3px;
+    align-items: flex-end;
+    height: 100px;
+    margin-bottom: 12px;
+  }
+
+  .array-bar {
+    flex: 1;
+    background: var(--accent);
+    border-radius: 2px 2px 0 0;
+    transition: height 0.4s ease;
+    cursor: pointer;
+    opacity: 0.8;
+  }
+
+  .array-bar:hover { opacity: 1; }
+
+  .array-labels {
+    display: flex;
+    gap: 3px;
+    font-size: 9px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .array-labels span { flex: 1; }
+
+ 
+  .stack-viz {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stack-item {
+    background: #333;
+    border: 1px solid #444;
+    border-radius: 3px;
+    padding: 8px 16px;
+    font-size: 12px;
+    color: var(--bg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s;
+  }
+
+  .stack-item.top {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  .stack-item .stack-label {
+    font-size: 9px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .stack-controls {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .viz-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 2px;
+    border: 1px solid #444;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .viz-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .viz-btn.push { background: var(--accent); color: white; border-color: var(--accent); }
+  .viz-btn.push:hover { background: #d4512a; }
+
+ 
+  .ll-viz {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .ll-node {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .ll-box {
+    background: #333;
+    border: 1px solid #555;
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--bg);
+    min-width: 44px;
+    text-align: center;
+    transition: background 0.2s;
+  }
+
+  .ll-box:hover { background: var(--accent2); }
+
+  .ll-arrow {
+    font-size: 18px;
+    color: #555;
+    margin: 0 4px;
+  }
+
+  .ll-null {
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: 6px;
+    font-style: italic;
+  }
+
+
+  .tree-viz {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .tree-level {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 4px;
+    position: relative;
+  }
+
+  .tree-node {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: white;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .tree-node:hover { background: var(--accent); transform: scale(1.1); }
+  .tree-node.root { background: var(--accent); width: 42px; height: 42px; font-size: 15px; }
+
+  .tree-connector {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    height: 20px;
+    position: relative;
+  }
+
+  .tree-line {
+    width: 1px;
+    height: 20px;
+    background: #444;
+    margin: 0 18px;
+  }
+
+ 
+  .complexity-section { background: var(--bg); }
+
+  .complexity-chart {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 40px;
+  }
+
+  .chart-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    text-align: center;
+  }
+
+  .complexity-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .complexity-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .complexity-name {
+    width: 100px;
+    font-size: 12px;
+    color: var(--ink2);
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .complexity-bar-wrap {
+    flex: 1;
+    height: 28px;
+    background: var(--surface);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .complexity-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    color: white;
+    letter-spacing: 0.05em;
+    animation: barGrow 1s ease backwards;
+  }
+
+  @keyframes barGrow {
+    from { width: 0 !important; }
+  }
+
+
+  .quiz-section { background: var(--surface); }
+
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 40px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .quiz-q {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--ink);
+    margin-bottom: 28px;
+    line-height: 1.4;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .quiz-opt {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    padding: 14px 20px;
+    border-radius: 3px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .quiz-opt:hover { border-color: var(--accent2); color: var(--accent2); }
+  .quiz-opt.correct { border-color: var(--accent3); color: var(--accent3); background: rgba(42,157,88,0.06); }
+  .quiz-opt.wrong { border-color: var(--accent); color: var(--accent); background: rgba(200,75,47,0.06); }
+  .quiz-opt .opt-label { font-weight: 500; color: var(--muted); font-size: 11px; }
+
+  .quiz-feedback {
+    font-size: 13px;
+    padding: 14px 20px;
+    border-radius: 3px;
+    display: none;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct-fb { background: rgba(42,157,88,0.08); color: var(--accent3); border: 1px solid rgba(42,157,88,0.2); }
+  .quiz-feedback.wrong-fb { background: rgba(200,75,47,0.08); color: var(--accent); border: 1px solid rgba(200,75,47,0.2); }
+
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .quiz-progress {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  
+  footer {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 60px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-brand {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+  }
+
+  .footer-brand span { color: var(--accent); }
+
+  .footer-copy {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #666;
+    line-height: 1.8;
+    text-align: right;
+  }
+
+  .footer-copy strong { color: var(--accent); }
+
+  
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    section { padding: 60px 24px; }
+    .visual-grid { grid-template-columns: 1fr; }
+    footer { padding: 40px 24px; flex-direction: column; text-align: center; }
+    .footer-copy { text-align: center; }
+    .hero::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+
+<nav>
+  <div class="nav-logo">DS<span>&</span>A</div>
+  <ul class="nav-links">
+    <li><a href="#structures">Structures</a></li>
+    <li><a href="#algorithms">Algorithms</a></li>
+    <li><a href="#visualize">Visualize</a></li>
+    <li><a href="#complexity">Complexity</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+  </ul>
+</nav>
+
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-tag">  Computer Science</div>
+    <h1 class="hero-title">Data<br>Structures<br>& <em>Algorithms</em></h1>
+    <p class="hero-desc">
+      A comprehensive reference for  CS students. Master the foundations of efficient computation — from arrays to graphs to sorting to dynamic programming.
+    </p>
+    <div class="hero-cta">
+      <a href="#structures" class="btn btn-primary">Explore Structures</a>
+      <a href="#quiz" class="btn btn-outline">Take the Quiz</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">8+</div>
+        <div class="hero-stat-label">Data Structures</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">12+</div>
+        <div class="hero-stat-label">Algorithms</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">O(n)</div>
+        <div class="hero-stat-label">Big-O Covered</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="structures">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Data Structures</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="structures-grid">
+    <div class="structure-card">
+      <div class="card-icon">▦</div>
+      <div class="card-title">Array</div>
+      <p class="card-desc">A contiguous block of memory storing elements of the same type. The simplest and most widely-used structure, offering constant-time access by index.</p>
+      <div class="card-complexity">
+        <span class="complexity-tag good">Access O(1)</span>
+        <span class="complexity-tag ok">Insert O(n)</span>
+        <span class="complexity-tag good">Search O(1)*</span>
+      </div>
+    </div>
+
+    <div class="structure-card">
+      <div class="card-icon">⇌</div>
+      <div class="card-title">Linked List</div>
+      <p class="card-desc">Nodes connected via pointers. Efficient insertion and deletion at the head but lacks random access. Comes in singly, doubly, and circular variants.</p>
+      <div class="card-complexity">
+        <span class="complexity-tag bad">Access O(n)</span>
+        <span class="complexity-tag good">Insert O(1)</span>
+        <span class="complexity-tag bad">Search O(n)</span>
+      </div>
+    </div>
+
+    <div class="structure-card">
+      <div class="card-icon">↑</div>
+      <div class="card-title">Stack</div>
+      <p class="card-desc">Last-In, First-Out (LIFO) structure. Used in function call management, undo operations, and expression parsing. Push and pop in O(1).</p>
+      <div class="card-complexity">
+        <span class="complexity-tag good">Push O(1)</span>
+        <span class="complexity-tag good">Pop O(1)</span>
+        <span class="complexity-tag bad">Search O(n)</span>
+      </div>
+    </div>
+
+    <div class="structure-card">
+      <div class="card-icon">→</div>
+      <div class="card-title">Queue</div>
+      <p class="card-desc">First-In, First-Out (FIFO) structure. Essential for BFS traversal, scheduling, and buffering. Enqueue and dequeue both in O(1).</p>
+      <div class="card-complexity">
+        <span class="complexity-tag good">Enqueue O(1)</span>
+        <span class="complexity-tag good">Dequeue O(1)</span>
+        <span class="complexity-tag bad">Search O(n)</span>
+      </div>
+    </div>
+
+    <div class="structure-card">
+      <div class="card-icon">⌥</div>
+      <div class="card-title">Binary Tree</div>
+      <p class="card-desc">Hierarchical structure where each node has at most two children. Foundation for BSTs, heaps, and expression trees. Traversal: inorder, preorder, postorder.</p>
+      <div class="card-complexity">
+        <span class="complexity-tag ok">Access O(log n)</span>
+        <span class="complexity-tag ok">Insert O(log n)</span>
+        <span class="complexity-tag ok">Search O(log n)</span>
+      </div>
+    </div>
+
+    <div class="structure-card">
+      <div class="card-icon">#</div>
+      <div class="card-title">Hash Table</div>
+      <p class="card-desc">Maps keys to values using a hash function. Provides average-case O(1) for insert, delete, and lookup. Collision handling via chaining or open addressing.</p>
+      <div class="card-complexity">
+        <span class="complexity-tag good">Insert O(1)*</span>
+        <span class="complexity-tag good">Lookup O(1)*</span>
+        <span class="complexity-tag good">Delete O(1)*</span>
+      </div>
+    </div>
+
+    <div class="structure-card">
+      <div class="card-icon">⬡</div>
+      <div class="card-title">Graph</div>
+      <p class="card-desc">A set of vertices connected by edges. Can be directed/undirected, weighted/unweighted. Represented as adjacency matrix or list. Powers social networks, maps, and routing.</p>
+      <div class="card-complexity">
+        <span class="complexity-tag ok">BFS O(V+E)</span>
+        <span class="complexity-tag ok">DFS O(V+E)</span>
+        <span class="complexity-tag bad">All pairs O(V³)</span>
+      </div>
+    </div>
+
+    <div class="structure-card">
+      <div class="card-icon">▲</div>
+      <div class="card-title">Heap</div>
+      <p class="card-desc">A complete binary tree satisfying the heap property. Min-heap: parent ≤ children. Max-heap: parent ≥ children. Powers priority queues and heapsort.</p>
+      <div class="card-complexity">
+        <span class="complexity-tag good">Peek O(1)</span>
+        <span class="complexity-tag ok">Insert O(log n)</span>
+        <span class="complexity-tag ok">Delete O(log n)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="algorithms" class="algo-section">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Sorting & Search Algorithms</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <table class="algo-table">
+    <thead>
+      <tr>
+        <th>Algorithm</th>
+        <th>Best Case</th>
+        <th>Average Case</th>
+        <th>Worst Case</th>
+        <th>Space</th>
+        <th>Use Cases</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="algo-name">Bubble Sort</div><div class="algo-type">Sorting</div></td>
+        <td class="complexity-cell c-green">O(n)</td>
+        <td class="complexity-cell c-red">O(n²)</td>
+        <td class="complexity-cell c-red">O(n²)</td>
+        <td class="complexity-cell c-green">O(1)</td>
+        <td><span class="use-case-badge">Teaching</span><span class="use-case-badge">Small datasets</span></td>
+      </tr>
+      <tr>
+        <td><div class="algo-name">Merge Sort</div><div class="algo-type">Sorting — Divide & Conquer</div></td>
+        <td class="complexity-cell c-blue">O(n log n)</td>
+        <td class="complexity-cell c-blue">O(n log n)</td>
+        <td class="complexity-cell c-blue">O(n log n)</td>
+        <td class="complexity-cell c-blue">O(n)</td>
+        <td><span class="use-case-badge">Linked lists</span><span class="use-case-badge">Stable sort</span></td>
+      </tr>
+      <tr>
+        <td><div class="algo-name">Quick Sort</div><div class="algo-type">Sorting — Divide & Conquer</div></td>
+        <td class="complexity-cell c-blue">O(n log n)</td>
+        <td class="complexity-cell c-blue">O(n log n)</td>
+        <td class="complexity-cell c-red">O(n²)</td>
+        <td class="complexity-cell c-blue">O(log n)</td>
+        <td><span class="use-case-badge">General purpose</span><span class="use-case-badge">In-place</span></td>
+      </tr>
+      <tr>
+        <td><div class="algo-name">Heap Sort</div><div class="algo-type">Sorting</div></td>
+        <td class="complexity-cell c-blue">O(n log n)</td>
+        <td class="complexity-cell c-blue">O(n log n)</td>
+        <td class="complexity-cell c-blue">O(n log n)</td>
+        <td class="complexity-cell c-green">O(1)</td>
+        <td><span class="use-case-badge">Priority queues</span><span class="use-case-badge">In-place</span></td>
+      </tr>
+      <tr>
+        <td><div class="algo-name">Binary Search</div><div class="algo-type">Searching</div></td>
+        <td class="complexity-cell c-green">O(1)</td>
+        <td class="complexity-cell c-blue">O(log n)</td>
+        <td class="complexity-cell c-blue">O(log n)</td>
+        <td class="complexity-cell c-green">O(1)</td>
+        <td><span class="use-case-badge">Sorted arrays</span><span class="use-case-badge">Range queries</span></td>
+      </tr>
+      <tr>
+        <td><div class="algo-name">Dijkstra's</div><div class="algo-type">Graph — Shortest Path</div></td>
+        <td class="complexity-cell c-blue">O(E log V)</td>
+        <td class="complexity-cell c-blue">O(E log V)</td>
+        <td class="complexity-cell c-blue">O(E log V)</td>
+        <td class="complexity-cell c-blue">O(V)</td>
+        <td><span class="use-case-badge">GPS routing</span><span class="use-case-badge">Networks</span></td>
+      </tr>
+      <tr>
+        <td><div class="algo-name">Dynamic Programming</div><div class="algo-type">Optimization Technique</div></td>
+        <td class="complexity-cell c-blue">Varies</td>
+        <td class="complexity-cell c-blue">Varies</td>
+        <td class="complexity-cell c-blue">Varies</td>
+        <td class="complexity-cell c-blue">O(n) – O(n²)</td>
+        <td><span class="use-case-badge">Knapsack</span><span class="use-case-badge">LCS</span><span class="use-case-badge">Fibonacci</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="visualize" class="visual-section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Interactive Visualizations</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="visual-grid">
+
+    <div class="visual-card">
+      <div class="visual-card-title">Array <span>click bars to highlight</span></div>
+      <div class="array-viz" id="arrayViz"></div>
+      <div class="array-labels" id="arrayLabels"></div>
+      <div class="stack-controls" style="margin-top:16px">
+        <button class="viz-btn push" onclick="randomizeArray()">Randomize</button>
+      </div>
+    </div>
+
+
+    <div class="visual-card">
+      <div class="visual-card-title">Stack <span>LIFO</span></div>
+      <div class="stack-viz" id="stackViz"></div>
+      <div class="stack-controls">
+        <button class="viz-btn push" onclick="pushStack()">Push</button>
+        <button class="viz-btn" onclick="popStack()">Pop</button>
+      </div>
+    </div>
+
+ 
+    <div class="visual-card">
+      <div class="visual-card-title">Linked List <span>singly</span></div>
+      <div class="ll-viz" id="llViz"></div>
+      <div class="stack-controls">
+        <button class="viz-btn push" onclick="addNode()">Add Node</button>
+        <button class="viz-btn" onclick="removeNode()">Remove Head</button>
+      </div>
+    </div>
+
+   
+    <div class="visual-card">
+      <div class="visual-card-title">Binary Search Tree <span>hover nodes</span></div>
+      <div class="tree-viz" id="treeViz"></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="complexity" class="complexity-section">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Big-O Complexity</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="complexity-chart">
+    <div class="chart-title">Relative Growth Rate (n = 1000)</div>
+    <div class="complexity-bars">
+      <div class="complexity-row">
+        <div class="complexity-name">O(1)</div>
+        <div class="complexity-bar-wrap">
+          <div class="complexity-bar-fill" style="width:2%; background:#2a9d58; animation-delay:0s">Constant</div>
+        </div>
+      </div>
+      <div class="complexity-row">
+        <div class="complexity-name">O(log n)</div>
+        <div class="complexity-bar-wrap">
+          <div class="complexity-bar-fill" style="width:5%; background:#3aa370; animation-delay:0.1s">Logarithmic</div>
+        </div>
+      </div>
+      <div class="complexity-row">
+        <div class="complexity-name">O(n)</div>
+        <div class="complexity-bar-wrap">
+          <div class="complexity-bar-fill" style="width:20%; background:#2f6bc8; animation-delay:0.2s">Linear</div>
+        </div>
+      </div>
+      <div class="complexity-row">
+        <div class="complexity-name">O(n log n)</div>
+        <div class="complexity-bar-wrap">
+          <div class="complexity-bar-fill" style="width:38%; background:#5b8de0; animation-delay:0.3s">Linearithmic</div>
+        </div>
+      </div>
+      <div class="complexity-row">
+        <div class="complexity-name">O(n²)</div>
+        <div class="complexity-bar-wrap">
+          <div class="complexity-bar-fill" style="width:65%; background:#e07b2f; animation-delay:0.4s">Quadratic</div>
+        </div>
+      </div>
+      <div class="complexity-row">
+        <div class="complexity-name">O(2ⁿ)</div>
+        <div class="complexity-bar-wrap">
+          <div class="complexity-bar-fill" style="width:88%; background:#c84b2f; animation-delay:0.5s">Exponential</div>
+        </div>
+      </div>
+      <div class="complexity-row">
+        <div class="complexity-name">O(n!)</div>
+        <div class="complexity-bar-wrap">
+          <div class="complexity-bar-fill" style="width:98%; background:#8b1a08; animation-delay:0.6s">Factorial</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="quiz" class="quiz-section">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Knowledge Check</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-q" id="quizQ"></div>
+    <div class="quiz-options" id="quizOpts"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div class="quiz-nav">
+      <div class="quiz-progress" id="quizProgress"></div>
+      <button class="btn btn-primary" id="quizNext" onclick="nextQuestion()" style="display:none">Next →</button>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="footer-brand">DS<span>&</span>A</div>
+  <div class="footer-copy">
+    <!-- © 2026 Data Structures & Algorithms Educational Resource.<br>
+    <strong>All Rights Reserved.</strong> Original educational content. Unauthorized reproduction prohibited. -->
+  </div>
+</footer>
+
+<script>
+
+let arrayData = [65, 40, 80, 25, 55, 90, 35, 70, 50, 45];
+
+function renderArray() {
+  const viz = document.getElementById('arrayViz');
+  const labels = document.getElementById('arrayLabels');
+  const max = Math.max(...arrayData);
+  viz.innerHTML = '';
+  labels.innerHTML = '';
+  arrayData.forEach((val, i) => {
+    const bar = document.createElement('div');
+    bar.className = 'array-bar';
+    bar.style.height = (val / max * 90) + '%';
+    bar.title = val;
+    bar.onclick = () => { bar.style.background = bar.style.background === 'rgb(47, 107, 200)' ? 'var(--accent)' : '#2f6bc8'; };
+    viz.appendChild(bar);
+    const lbl = document.createElement('span');
+    lbl.textContent = val;
+    labels.appendChild(lbl);
+  });
+}
+
+function randomizeArray() {
+  arrayData = Array.from({length: 10}, () => Math.floor(Math.random() * 85) + 10);
+  renderArray();
+}
+
+renderArray();
+
+
+let stack = [3, 7, 1, 5];
+const stackNames = ['main()', 'process()', 'helper()', 'sort()', 'swap()', 'find()', 'calc()'];
+let stackCounter = 4;
+
+function renderStack() {
+  const viz = document.getElementById('stackViz');
+  viz.innerHTML = '';
+  [...stack].reverse().forEach((val, i) => {
+    const item = document.createElement('div');
+    item.className = 'stack-item' + (i === 0 ? ' top' : '');
+    item.innerHTML = `<span>${stackNames[val % stackNames.length]}</span><span class="stack-label">${i === 0 ? 'TOP' : `frame ${stack.length - i}`}</span>`;
+    viz.appendChild(item);
+  });
+  if (stack.length === 0) {
+    viz.innerHTML = '<div style="text-align:center;color:#555;font-size:12px;padding:20px">Stack is empty</div>';
+  }
+}
+
+function pushStack() {
+  if (stack.length >= 5) return;
+  stack.push(stackCounter++);
+  renderStack();
+}
+
+function popStack() {
+  if (stack.length === 0) return;
+  stack.pop();
+  renderStack();
+}
+
+renderStack();
+
+
+let llNodes = [12, 7, 3, 19, 5];
+let llCounter = 20;
+
+function renderLL() {
+  const viz = document.getElementById('llViz');
+  viz.innerHTML = '';
+  llNodes.forEach((val, i) => {
+    const node = document.createElement('div');
+    node.className = 'll-node';
+    const box = document.createElement('div');
+    box.className = 'll-box';
+    box.textContent = val;
+    node.appendChild(box);
+    if (i < llNodes.length - 1) {
+      const arrow = document.createElement('span');
+      arrow.className = 'll-arrow';
+      arrow.textContent = '→';
+      node.appendChild(arrow);
+    }
+    viz.appendChild(node);
+  });
+  const nullNode = document.createElement('span');
+  nullNode.className = 'll-null';
+  nullNode.textContent = '→ null';
+  viz.appendChild(nullNode);
+}
+
+function addNode() {
+  if (llNodes.length >= 7) return;
+  llNodes.unshift(llCounter++);
+  renderLL();
+}
+
+function removeNode() {
+  if (llNodes.length === 0) return;
+  llNodes.shift();
+  renderLL();
+}
+
+renderLL();
+
+
+function renderTree() {
+  const viz = document.getElementById('treeViz');
+  const levels = [[50], [30, 70], [20, 40, 60, 80], [15, 25, 35, 45]];
+  viz.innerHTML = '';
+  levels.forEach((level, li) => {
+    if (li > 0) {
+      const conn = document.createElement('div');
+      conn.className = 'tree-connector';
+      level.forEach(() => {
+        const line = document.createElement('div');
+        line.className = 'tree-line';
+        conn.appendChild(line);
+      });
+      viz.appendChild(conn);
+    }
+    const row = document.createElement('div');
+    row.className = 'tree-level';
+    level.forEach(val => {
+      const node = document.createElement('div');
+      node.className = 'tree-node' + (li === 0 ? ' root' : '');
+      node.textContent = val;
+      node.title = `Value: ${val}`;
+      row.appendChild(node);
+    });
+    viz.appendChild(row);
+  });
+}
+
+renderTree();
+
+
+const questions = [
+  {
+    q: "What is the time complexity of accessing an element in an array by index?",
+    opts: ["O(n)", "O(log n)", "O(1)", "O(n²)"],
+    ans: 2,
+    exp: "Arrays store elements in contiguous memory, so index-based access is always O(1) — constant time regardless of array size."
+  },
+  {
+    q: "Which data structure follows the LIFO (Last-In, First-Out) principle?",
+    opts: ["Queue", "Stack", "Linked List", "Graph"],
+    ans: 1,
+    exp: "A Stack uses LIFO — the last element pushed is the first to be popped. Common uses include function call stacks and undo operations."
+  },
+  {
+    q: "What is the worst-case time complexity of Quick Sort?",
+    opts: ["O(n log n)", "O(n)", "O(n²)", "O(log n)"],
+    ans: 2,
+    exp: "Quick Sort degrades to O(n²) when the pivot is always the smallest or largest element (e.g., already sorted array with naive pivot selection)."
+  },
+  {
+    q: "Which algorithm is most efficient for finding the shortest path in a weighted graph?",
+    opts: ["BFS", "DFS", "Dijkstra's Algorithm", "Binary Search"],
+    ans: 2,
+    exp: "Dijkstra's algorithm efficiently finds shortest paths from a source vertex in a weighted graph with non-negative edges, running in O(E log V) with a priority queue."
+  },
+  {
+    q: "What is the space complexity of Merge Sort?",
+    opts: ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+    ans: 2,
+    exp: "Merge Sort requires O(n) auxiliary space to store the merged sub-arrays during the combine step, unlike Heap Sort which sorts in place."
+  }
+];
+
+let currentQ = 0;
+let score = 0;
+let answered = false;
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('quizQ').textContent = q.q;
+  document.getElementById('quizProgress').textContent = `Question ${currentQ + 1} of ${questions.length} · Score: ${score}`;
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('quizNext').style.display = 'none';
+  answered = false;
+
+  const opts = document.getElementById('quizOpts');
+  opts.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.innerHTML = `<span class="opt-label">${String.fromCharCode(65+i)}</span> ${opt}`;
+    btn.onclick = () => answer(i, btn);
+    opts.appendChild(btn);
+  });
+}
+
+function answer(idx, btn) {
+  if (answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const fb = document.getElementById('quizFeedback');
+  const allOpts = document.querySelectorAll('.quiz-opt');
+
+  allOpts.forEach(b => b.style.pointerEvents = 'none');
+  allOpts[q.ans].classList.add('correct');
+
+  if (idx === q.ans) {
+    score++;
+    btn.classList.add('correct');
+    fb.className = 'quiz-feedback show correct-fb';
+    fb.textContent = '✓ Correct! ' + q.exp;
+  } else {
+    btn.classList.add('wrong');
+    fb.className = 'quiz-feedback show wrong-fb';
+    fb.textContent = '✗ Incorrect. ' + q.exp;
+  }
+
+  document.getElementById('quizProgress').textContent = `Question ${currentQ + 1} of ${questions.length} · Score: ${score}`;
+  document.getElementById('quizNext').style.display = currentQ < questions.length - 1 ? 'block' : 'none';
+
+  if (currentQ === questions.length - 1 && answered) {
+    setTimeout(() => {
+      document.getElementById('quizQ').textContent = `Quiz Complete! You scored ${score}/${questions.length}.`;
+      document.getElementById('quizOpts').innerHTML = '';
+      fb.className = 'quiz-feedback show correct-fb';
+      fb.textContent = score >= 4 ? '🎉 Excellent mastery of DSA concepts!' : score >= 3 ? '👍 Good understanding — review the topics you missed.' : '📚 Keep studying — revisit the sections above and try again.';
+    }, 600);
+  }
+}
+
+function nextQuestion() {
+  currentQ++;
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+</body>
+</html>

@@ -1,0 +1,2386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA — Data Structures & Algorithms</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2eb;
+    --surface: #edeae0;
+    --card: #ffffff;
+    --ink: #1a1a14;
+    --ink2: #3a3a30;
+    --muted: #8a8a78;
+    --accent: #c84b2f;
+    --accent2: #2f6bc8;
+    --accent3: #2a9d58;
+    --border: #d8d4c8;
+    --tag-bg: #1a1a14;
+    --tag-text: #f5f2eb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Mono', monospace;
+    line-height: 1.7;
+  }
+
+ 
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 80px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: 'DSA';
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(180px, 25vw, 320px);
+    color: transparent;
+    -webkit-text-stroke: 1px var(--border);
+    letter-spacing: -0.05em;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-content { max-width: 680px; position: relative; z-index: 1; }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+    animation: slideIn 0.6s ease backwards;
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 24px;
+    animation: slideIn 0.6s 0.1s ease backwards;
+  }
+
+  .hero-title em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 14px;
+    color: var(--ink2);
+    max-width: 500px;
+    margin-bottom: 40px;
+    animation: slideIn 0.6s 0.2s ease backwards;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: slideIn 0.6s 0.3s ease backwards;
+  }
+
+  .btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 13px 28px;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 1.5px solid transparent;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--border);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--ink);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    animation: slideIn 0.6s 0.4s ease backwards;
+  }
+
+  .hero-stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .hero-stat-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+
+  section {
+    padding: 100px 80px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 60px;
+  }
+
+  .section-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 4vw, 42px);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    margin-left: 20px;
+  }
+
+
+  .structures-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .structure-card {
+    background: var(--card);
+    padding: 36px;
+    transition: background 0.2s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .structure-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .structure-card:hover { background: var(--surface); }
+  .structure-card:hover::after { transform: scaleX(1); }
+
+  .structure-card::before {
+    content: 'Click to learn →';
+    position: absolute;
+    bottom: 12px; right: 16px;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .structure-card:hover::before { opacity: 1; }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--tag-bg);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 20px;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+
+  .card-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .card-complexity {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .complexity-tag {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    color: var(--ink2);
+  }
+
+  .complexity-tag.good { border-color: var(--accent3); color: var(--accent3); }
+  .complexity-tag.ok { border-color: var(--accent2); color: var(--accent2); }
+  .complexity-tag.bad { border-color: var(--accent); color: var(--accent); }
+
+
+  .algo-section { background: var(--surface); }
+
+  .algo-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .algo-table th {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 16px 20px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .algo-table td {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  .algo-table tr:last-child td { border-bottom: none; }
+
+  .algo-table tr:hover td { background: rgba(200,75,47,0.04); }
+
+  .algo-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .algo-type {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .complexity-cell {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .c-green { color: var(--accent3); }
+  .c-blue { color: var(--accent2); }
+  .c-red { color: var(--accent); }
+
+  .use-case-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 2px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink2);
+    margin: 2px;
+  }
+
+
+  .visual-section { background: var(--ink); color: var(--bg); }
+  .visual-section .section-title { color: var(--bg); }
+  .visual-section .section-num { color: var(--muted); }
+  .visual-section .section-line { background: #333; }
+
+  .visual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .visual-card {
+    background: #222;
+    border-radius: 4px;
+    padding: 32px;
+  }
+
+  .visual-card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--bg);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .visual-card-title span {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 400;
+  }
+
+ 
+  .array-viz {
+    display: flex;
+    gap: 3px;
+    align-items: flex-end;
+    height: 100px;
+    margin-bottom: 12px;
+  }
+
+  .array-bar {
+    flex: 1;
+    background: var(--accent);
+    border-radius: 2px 2px 0 0;
+    transition: height 0.4s ease;
+    cursor: pointer;
+    opacity: 0.8;
+  }
+
+  .array-bar:hover { opacity: 1; }
+
+  .array-labels {
+    display: flex;
+    gap: 3px;
+    font-size: 9px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .array-labels span { flex: 1; }
+
+ 
+  .stack-viz {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stack-item {
+    background: #333;
+    border: 1px solid #444;
+    border-radius: 3px;
+    padding: 8px 16px;
+    font-size: 12px;
+    color: var(--bg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s;
+  }
+
+  .stack-item.top {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  .stack-item .stack-label {
+    font-size: 9px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .stack-controls {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .viz-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 2px;
+    border: 1px solid #444;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .viz-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .viz-btn.push { background: var(--accent); color: white; border-color: var(--accent); }
+  .viz-btn.push:hover { background: #d4512a; }
+
+ 
+  .ll-viz {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .ll-node {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .ll-box {
+    background: #333;
+    border: 1px solid #555;
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--bg);
+    min-width: 44px;
+    text-align: center;
+    transition: background 0.2s;
+  }
+
+  .ll-box:hover { background: var(--accent2); }
+
+  .ll-arrow {
+    font-size: 18px;
+    color: #555;
+    margin: 0 4px;
+  }
+
+  .ll-null {
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: 6px;
+    font-style: italic;
+  }
+
+
+  .tree-viz {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .tree-level {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 4px;
+    position: relative;
+  }
+
+  .tree-node {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: white;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .tree-node:hover { background: var(--accent); transform: scale(1.1); }
+  .tree-node.root { background: var(--accent); width: 42px; height: 42px; font-size: 15px; }
+
+  .tree-connector {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    height: 20px;
+    position: relative;
+  }
+
+  .tree-line {
+    width: 1px;
+    height: 20px;
+    background: #444;
+    margin: 0 18px;
+  }
+
+ 
+  .complexity-section { background: var(--bg); }
+
+  .complexity-chart {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 40px;
+  }
+
+  .chart-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    text-align: center;
+  }
+
+  .complexity-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .complexity-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .complexity-name {
+    width: 100px;
+    font-size: 12px;
+    color: var(--ink2);
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .complexity-bar-wrap {
+    flex: 1;
+    height: 28px;
+    background: var(--surface);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .complexity-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    color: white;
+    letter-spacing: 0.05em;
+    animation: barGrow 1s ease backwards;
+  }
+
+  @keyframes barGrow {
+    from { width: 0 !important; }
+  }
+
+  /* ── DETAIL MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(26,26,20,0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 20px;
+    overflow-y: auto;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    width: 100%;
+    max-width: 820px;
+    position: relative;
+    animation: modalIn 0.28s cubic-bezier(0.34,1.56,0.64,1) both;
+    margin: auto;
+  }
+
+  @keyframes modalIn {
+    from { opacity:0; transform: translateY(30px) scale(0.97); }
+    to   { opacity:1; transform: translateY(0)   scale(1); }
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 32px 36px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modal-icon {
+    width: 52px; height: 52px;
+    background: var(--tag-bg);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .modal-title-block { flex: 1; }
+  .modal-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+  .modal-subtitle {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .modal-close {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .modal-close:hover { border-color: var(--accent); color: var(--accent); }
+
+  .modal-tabs {
+    display: flex;
+    gap: 0;
+    padding: 0 36px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .modal-tab {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 14px 20px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: -1px;
+  }
+  .modal-tab:hover { color: var(--ink); }
+  .modal-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .modal-body {
+    padding: 32px 36px;
+  }
+
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* Overview tab */
+  .overview-desc {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--ink2);
+    margin-bottom: 24px;
+  }
+
+  .overview-props {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .prop-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px 20px;
+  }
+
+  .prop-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .prop-value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .prop-value.green { color: var(--accent3); }
+  .prop-value.blue  { color: var(--accent2); }
+  .prop-value.red   { color: var(--accent);  }
+
+  .use-when {
+    background: #f0f7f2;
+    border-left: 3px solid var(--accent3);
+    border-radius: 0 4px 4px 0;
+    padding: 16px 20px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--ink2);
+  }
+
+  .use-when strong {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent3);
+    margin-bottom: 6px;
+  }
+
+  /* Code tab */
+  .code-block {
+    background: #1a1a14;
+    border-radius: 4px;
+    padding: 24px 28px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: #d4d0c8;
+    overflow-x: auto;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .code-block .kw  { color: #c84b2f; }
+  .code-block .fn  { color: #2f9dc8; }
+  .code-block .cm  { color: #666; font-style: italic; }
+  .code-block .st  { color: #2a9d58; }
+  .code-block .nb  { color: #e0a020; }
+
+  .code-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  /* Problems tab */
+  .problem-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+
+  .problem-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+    background: var(--surface);
+  }
+  .problem-header:hover { background: var(--border); }
+
+  .problem-difficulty {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 2px;
+    font-weight: 600;
+  }
+  .diff-easy   { background: #d4f0e0; color: #1a7a40; }
+  .diff-medium { background: #fef0d4; color: #946000; }
+  .diff-hard   { background: #fde0d8; color: #8b2000; }
+
+  .problem-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink);
+    flex: 1;
+  }
+
+  .problem-toggle {
+    font-size: 16px;
+    color: var(--muted);
+    transition: transform 0.25s;
+  }
+
+  .problem-body {
+    padding: 20px 20px 20px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--ink2);
+    border-top: 1px solid var(--border);
+    display: none;
+  }
+  .problem-body.open { display: block; }
+  .problem-body .approach {
+    margin-top: 14px;
+    background: var(--surface);
+    border-radius: 3px;
+    padding: 14px 18px;
+    font-size: 12px;
+  }
+  .problem-body .approach strong {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  /* Exercise tab */
+  .exercise-q {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--ink);
+    margin-bottom: 20px;
+    line-height: 1.4;
+  }
+  .exercise-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .ex-opt {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: transparent;
+    text-align: left;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--ink2);
+  }
+  .ex-opt:hover { border-color: var(--accent2); color: var(--ink); }
+  .ex-opt.correct { border-color: var(--accent3); background: #f0faf4; color: var(--accent3); }
+  .ex-opt.wrong   { border-color: var(--accent);  background: #fdf2f0; color: var(--accent);  }
+  .ex-opt-label {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--surface);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .exercise-feedback {
+    padding: 14px 18px;
+    border-radius: 4px;
+    font-size: 13px;
+    line-height: 1.7;
+    display: none;
+  }
+  .exercise-feedback.show { display: block; }
+  .exercise-feedback.ok  { background: #f0faf4; color: #1a7a40; border: 1px solid #a0e0bc; }
+  .exercise-feedback.bad { background: #fdf2f0; color: #8b2000; border: 1px solid #f0b8a8; }
+
+  .ex-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+  .ex-score {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+
+  .quiz-section { background: var(--surface); }
+
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 40px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .quiz-q {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--ink);
+    margin-bottom: 28px;
+    line-height: 1.4;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .quiz-opt {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    padding: 14px 20px;
+    border-radius: 3px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .quiz-opt:hover { border-color: var(--accent2); color: var(--accent2); }
+  .quiz-opt.correct { border-color: var(--accent3); color: var(--accent3); background: rgba(42,157,88,0.06); }
+  .quiz-opt.wrong { border-color: var(--accent); color: var(--accent); background: rgba(200,75,47,0.06); }
+  .quiz-opt .opt-label { font-weight: 500; color: var(--muted); font-size: 11px; }
+
+  .quiz-feedback {
+    font-size: 13px;
+    padding: 14px 20px;
+    border-radius: 3px;
+    display: none;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct-fb { background: rgba(42,157,88,0.08); color: var(--accent3); border: 1px solid rgba(42,157,88,0.2); }
+  .quiz-feedback.wrong-fb { background: rgba(200,75,47,0.08); color: var(--accent); border: 1px solid rgba(200,75,47,0.2); }
+
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .quiz-progress {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  
+  footer {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 60px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-brand {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+  }
+
+  .footer-brand span { color: var(--accent); }
+
+  .footer-copy {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #666;
+    line-height: 1.8;
+    text-align: right;
+  }
+
+  .footer-copy strong { color: var(--accent); }
+
+  
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    section { padding: 60px 24px; }
+    .visual-grid { grid-template-columns: 1fr; }
+    footer { padding: 40px 24px; flex-direction: column; text-align: center; }
+    .footer-copy { text-align: center; }
+    .hero::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+
+<nav>
+  <div class="nav-logo">DS<span>&</span>A</div>
+  <ul class="nav-links">
+    <li><a href="#structures">Structures</a></li>
+    <li><a href="#algorithms">Algorithms</a></li>
+    <li><a href="#visualize">Visualize</a></li>
+    <li><a href="#complexity">Complexity</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+  </ul>
+</nav>
+
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-tag">  Computer Science</div>
+    <h1 class="hero-title">Data<br>Structures<br>& <em>Algorithms</em></h1>
+    <p class="hero-desc">
+      A comprehensive reference for  CS students. Master the foundations of efficient computation — from arrays to graphs to sorting to dynamic programming.
+    </p>
+    <div class="hero-cta">
+      <a href="#structures" class="btn btn-primary">Explore Structures</a>
+      <a href="#quiz" class="btn btn-outline">Take the Quiz</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">8+</div>
+        <div class="hero-stat-label">Data Structures</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">12+</div>
+        <div class="hero-stat-label">Algorithms</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">O(n)</div>
+        <div class="hero-stat-label">Big-O Covered</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="structures">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Data Structures</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="structures-grid">
+    <div class="structure-card" onclick="openModal('array')">
+      <div class="card-icon">▦</div>
+      <div class="card-title">Array</div>
+      <p class="card-desc">A contiguous block of memory storing elements of the same type. The simplest and most widely-used structure, offering constant-time access by index.</p>
+      <div class="card-complexity">
+        <span class="complexity-tag good">Access O(1)</span>
+        <span class="complexity-tag ok">Insert O(n)</span>
+        <span class="complexity-tag good">Search O(1)*</span>
+      </div>
+    </div>
+
+    <div class="structure-card" onclick="openModal('linkedlist')">
+      <div class="card-icon">⇌</div>
+      <div class="card-title">Linked List</div>
+      <p class="card-desc">Nodes connected via pointers. Efficient insertion and deletion at the head but lacks random access. Comes in singly, doubly, and circular variants.</p>
+      <div class="card-complexity">
+        <span class="complexity-tag bad">Access O(n)</span>
+        <span class="complexity-tag good">Insert O(1)</span>
+        <span class="complexity-tag bad">Search O(n)</span>
+      </div>
+    </div>
+
+    <div class="structure-card" onclick="openModal('stack')">
+      <div class="card-icon">↑</div>
+      <div class="card-title">Stack</div>
+      <p class="card-desc">Last-In, First-Out (LIFO) structure. Used in function call management, undo operations, and expression parsing. Push and pop in O(1).</p>
+      <div class="card-complexity">
+        <span class="complexity-tag good">Push O(1)</span>
+        <span class="complexity-tag good">Pop O(1)</span>
+        <span class="complexity-tag bad">Search O(n)</span>
+      </div>
+    </div>
+
+    <div class="structure-card" onclick="openModal('queue')">
+      <div class="card-icon">→</div>
+      <div class="card-title">Queue</div>
+      <p class="card-desc">First-In, First-Out (FIFO) structure. Essential for BFS traversal, scheduling, and buffering. Enqueue and dequeue both in O(1).</p>
+      <div class="card-complexity">
+        <span class="complexity-tag good">Enqueue O(1)</span>
+        <span class="complexity-tag good">Dequeue O(1)</span>
+        <span class="complexity-tag bad">Search O(n)</span>
+      </div>
+    </div>
+
+    <div class="structure-card" onclick="openModal('binarytree')">
+      <div class="card-icon">⌥</div>
+      <div class="card-title">Binary Tree</div>
+      <p class="card-desc">Hierarchical structure where each node has at most two children. Foundation for BSTs, heaps, and expression trees. Traversal: inorder, preorder, postorder.</p>
+      <div class="card-complexity">
+        <span class="complexity-tag ok">Access O(log n)</span>
+        <span class="complexity-tag ok">Insert O(log n)</span>
+        <span class="complexity-tag ok">Search O(log n)</span>
+      </div>
+    </div>
+
+    <div class="structure-card" onclick="openModal('hashtable')">
+      <div class="card-icon">#</div>
+      <div class="card-title">Hash Table</div>
+      <p class="card-desc">Maps keys to values using a hash function. Provides average-case O(1) for insert, delete, and lookup. Collision handling via chaining or open addressing.</p>
+      <div class="card-complexity">
+        <span class="complexity-tag good">Insert O(1)*</span>
+        <span class="complexity-tag good">Lookup O(1)*</span>
+        <span class="complexity-tag good">Delete O(1)*</span>
+      </div>
+    </div>
+
+    <div class="structure-card" onclick="openModal('graph')">
+      <div class="card-icon">⬡</div>
+      <div class="card-title">Graph</div>
+      <p class="card-desc">A set of vertices connected by edges. Can be directed/undirected, weighted/unweighted. Represented as adjacency matrix or list. Powers social networks, maps, and routing.</p>
+      <div class="card-complexity">
+        <span class="complexity-tag ok">BFS O(V+E)</span>
+        <span class="complexity-tag ok">DFS O(V+E)</span>
+        <span class="complexity-tag bad">All pairs O(V³)</span>
+      </div>
+    </div>
+
+    <div class="structure-card" onclick="openModal('heap')">
+      <div class="card-icon">▲</div>
+      <div class="card-title">Heap</div>
+      <p class="card-desc">A complete binary tree satisfying the heap property. Min-heap: parent ≤ children. Max-heap: parent ≥ children. Powers priority queues and heapsort.</p>
+      <div class="card-complexity">
+        <span class="complexity-tag good">Peek O(1)</span>
+        <span class="complexity-tag ok">Insert O(log n)</span>
+        <span class="complexity-tag ok">Delete O(log n)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="algorithms" class="algo-section">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Sorting & Search Algorithms</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <table class="algo-table">
+    <thead>
+      <tr>
+        <th>Algorithm</th>
+        <th>Best Case</th>
+        <th>Average Case</th>
+        <th>Worst Case</th>
+        <th>Space</th>
+        <th>Use Cases</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="algo-name">Bubble Sort</div><div class="algo-type">Sorting</div></td>
+        <td class="complexity-cell c-green">O(n)</td>
+        <td class="complexity-cell c-red">O(n²)</td>
+        <td class="complexity-cell c-red">O(n²)</td>
+        <td class="complexity-cell c-green">O(1)</td>
+        <td><span class="use-case-badge">Teaching</span><span class="use-case-badge">Small datasets</span></td>
+      </tr>
+      <tr>
+        <td><div class="algo-name">Merge Sort</div><div class="algo-type">Sorting — Divide & Conquer</div></td>
+        <td class="complexity-cell c-blue">O(n log n)</td>
+        <td class="complexity-cell c-blue">O(n log n)</td>
+        <td class="complexity-cell c-blue">O(n log n)</td>
+        <td class="complexity-cell c-blue">O(n)</td>
+        <td><span class="use-case-badge">Linked lists</span><span class="use-case-badge">Stable sort</span></td>
+      </tr>
+      <tr>
+        <td><div class="algo-name">Quick Sort</div><div class="algo-type">Sorting — Divide & Conquer</div></td>
+        <td class="complexity-cell c-blue">O(n log n)</td>
+        <td class="complexity-cell c-blue">O(n log n)</td>
+        <td class="complexity-cell c-red">O(n²)</td>
+        <td class="complexity-cell c-blue">O(log n)</td>
+        <td><span class="use-case-badge">General purpose</span><span class="use-case-badge">In-place</span></td>
+      </tr>
+      <tr>
+        <td><div class="algo-name">Heap Sort</div><div class="algo-type">Sorting</div></td>
+        <td class="complexity-cell c-blue">O(n log n)</td>
+        <td class="complexity-cell c-blue">O(n log n)</td>
+        <td class="complexity-cell c-blue">O(n log n)</td>
+        <td class="complexity-cell c-green">O(1)</td>
+        <td><span class="use-case-badge">Priority queues</span><span class="use-case-badge">In-place</span></td>
+      </tr>
+      <tr>
+        <td><div class="algo-name">Binary Search</div><div class="algo-type">Searching</div></td>
+        <td class="complexity-cell c-green">O(1)</td>
+        <td class="complexity-cell c-blue">O(log n)</td>
+        <td class="complexity-cell c-blue">O(log n)</td>
+        <td class="complexity-cell c-green">O(1)</td>
+        <td><span class="use-case-badge">Sorted arrays</span><span class="use-case-badge">Range queries</span></td>
+      </tr>
+      <tr>
+        <td><div class="algo-name">Dijkstra's</div><div class="algo-type">Graph — Shortest Path</div></td>
+        <td class="complexity-cell c-blue">O(E log V)</td>
+        <td class="complexity-cell c-blue">O(E log V)</td>
+        <td class="complexity-cell c-blue">O(E log V)</td>
+        <td class="complexity-cell c-blue">O(V)</td>
+        <td><span class="use-case-badge">GPS routing</span><span class="use-case-badge">Networks</span></td>
+      </tr>
+      <tr>
+        <td><div class="algo-name">Dynamic Programming</div><div class="algo-type">Optimization Technique</div></td>
+        <td class="complexity-cell c-blue">Varies</td>
+        <td class="complexity-cell c-blue">Varies</td>
+        <td class="complexity-cell c-blue">Varies</td>
+        <td class="complexity-cell c-blue">O(n) – O(n²)</td>
+        <td><span class="use-case-badge">Knapsack</span><span class="use-case-badge">LCS</span><span class="use-case-badge">Fibonacci</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="visualize" class="visual-section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Interactive Visualizations</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="visual-grid">
+
+    <div class="visual-card">
+      <div class="visual-card-title">Array <span>click bars to highlight</span></div>
+      <div class="array-viz" id="arrayViz"></div>
+      <div class="array-labels" id="arrayLabels"></div>
+      <div class="stack-controls" style="margin-top:16px">
+        <button class="viz-btn push" onclick="randomizeArray()">Randomize</button>
+      </div>
+    </div>
+
+
+    <div class="visual-card">
+      <div class="visual-card-title">Stack <span>LIFO</span></div>
+      <div class="stack-viz" id="stackViz"></div>
+      <div class="stack-controls">
+        <button class="viz-btn push" onclick="pushStack()">Push</button>
+        <button class="viz-btn" onclick="popStack()">Pop</button>
+      </div>
+    </div>
+
+ 
+    <div class="visual-card">
+      <div class="visual-card-title">Linked List <span>singly</span></div>
+      <div class="ll-viz" id="llViz"></div>
+      <div class="stack-controls">
+        <button class="viz-btn push" onclick="addNode()">Add Node</button>
+        <button class="viz-btn" onclick="removeNode()">Remove Head</button>
+      </div>
+    </div>
+
+   
+    <div class="visual-card">
+      <div class="visual-card-title">Binary Search Tree <span>hover nodes</span></div>
+      <div class="tree-viz" id="treeViz"></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="complexity" class="complexity-section">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Big-O Complexity</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="complexity-chart">
+    <div class="chart-title">Relative Growth Rate (n = 1000)</div>
+    <div class="complexity-bars">
+      <div class="complexity-row">
+        <div class="complexity-name">O(1)</div>
+        <div class="complexity-bar-wrap">
+          <div class="complexity-bar-fill" style="width:2%; background:#2a9d58; animation-delay:0s">Constant</div>
+        </div>
+      </div>
+      <div class="complexity-row">
+        <div class="complexity-name">O(log n)</div>
+        <div class="complexity-bar-wrap">
+          <div class="complexity-bar-fill" style="width:5%; background:#3aa370; animation-delay:0.1s">Logarithmic</div>
+        </div>
+      </div>
+      <div class="complexity-row">
+        <div class="complexity-name">O(n)</div>
+        <div class="complexity-bar-wrap">
+          <div class="complexity-bar-fill" style="width:20%; background:#2f6bc8; animation-delay:0.2s">Linear</div>
+        </div>
+      </div>
+      <div class="complexity-row">
+        <div class="complexity-name">O(n log n)</div>
+        <div class="complexity-bar-wrap">
+          <div class="complexity-bar-fill" style="width:38%; background:#5b8de0; animation-delay:0.3s">Linearithmic</div>
+        </div>
+      </div>
+      <div class="complexity-row">
+        <div class="complexity-name">O(n²)</div>
+        <div class="complexity-bar-wrap">
+          <div class="complexity-bar-fill" style="width:65%; background:#e07b2f; animation-delay:0.4s">Quadratic</div>
+        </div>
+      </div>
+      <div class="complexity-row">
+        <div class="complexity-name">O(2ⁿ)</div>
+        <div class="complexity-bar-wrap">
+          <div class="complexity-bar-fill" style="width:88%; background:#c84b2f; animation-delay:0.5s">Exponential</div>
+        </div>
+      </div>
+      <div class="complexity-row">
+        <div class="complexity-name">O(n!)</div>
+        <div class="complexity-bar-wrap">
+          <div class="complexity-bar-fill" style="width:98%; background:#8b1a08; animation-delay:0.6s">Factorial</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="quiz" class="quiz-section">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Knowledge Check</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-q" id="quizQ"></div>
+    <div class="quiz-options" id="quizOpts"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div class="quiz-nav">
+      <div class="quiz-progress" id="quizProgress"></div>
+      <button class="btn btn-primary" id="quizNext" onclick="nextQuestion()" style="display:none">Next →</button>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="footer-brand">DS<span>&</span>A</div>
+  <div class="footer-copy">
+    <!-- © 2026 Data Structures & Algorithms Educational Resource.<br>
+    <strong>All Rights Reserved.</strong> Original educational content. Unauthorized reproduction prohibited. -->
+  </div>
+</footer>
+
+<script>
+
+let arrayData = [65, 40, 80, 25, 55, 90, 35, 70, 50, 45];
+
+function renderArray() {
+  const viz = document.getElementById('arrayViz');
+  const labels = document.getElementById('arrayLabels');
+  const max = Math.max(...arrayData);
+  viz.innerHTML = '';
+  labels.innerHTML = '';
+  arrayData.forEach((val, i) => {
+    const bar = document.createElement('div');
+    bar.className = 'array-bar';
+    bar.style.height = (val / max * 90) + '%';
+    bar.title = val;
+    bar.onclick = () => { bar.style.background = bar.style.background === 'rgb(47, 107, 200)' ? 'var(--accent)' : '#2f6bc8'; };
+    viz.appendChild(bar);
+    const lbl = document.createElement('span');
+    lbl.textContent = val;
+    labels.appendChild(lbl);
+  });
+}
+
+function randomizeArray() {
+  arrayData = Array.from({length: 10}, () => Math.floor(Math.random() * 85) + 10);
+  renderArray();
+}
+
+renderArray();
+
+
+let stack = [3, 7, 1, 5];
+const stackNames = ['main()', 'process()', 'helper()', 'sort()', 'swap()', 'find()', 'calc()'];
+let stackCounter = 4;
+
+function renderStack() {
+  const viz = document.getElementById('stackViz');
+  viz.innerHTML = '';
+  [...stack].reverse().forEach((val, i) => {
+    const item = document.createElement('div');
+    item.className = 'stack-item' + (i === 0 ? ' top' : '');
+    item.innerHTML = `<span>${stackNames[val % stackNames.length]}</span><span class="stack-label">${i === 0 ? 'TOP' : `frame ${stack.length - i}`}</span>`;
+    viz.appendChild(item);
+  });
+  if (stack.length === 0) {
+    viz.innerHTML = '<div style="text-align:center;color:#555;font-size:12px;padding:20px">Stack is empty</div>';
+  }
+}
+
+function pushStack() {
+  if (stack.length >= 5) return;
+  stack.push(stackCounter++);
+  renderStack();
+}
+
+function popStack() {
+  if (stack.length === 0) return;
+  stack.pop();
+  renderStack();
+}
+
+renderStack();
+
+
+let llNodes = [12, 7, 3, 19, 5];
+let llCounter = 20;
+
+function renderLL() {
+  const viz = document.getElementById('llViz');
+  viz.innerHTML = '';
+  llNodes.forEach((val, i) => {
+    const node = document.createElement('div');
+    node.className = 'll-node';
+    const box = document.createElement('div');
+    box.className = 'll-box';
+    box.textContent = val;
+    node.appendChild(box);
+    if (i < llNodes.length - 1) {
+      const arrow = document.createElement('span');
+      arrow.className = 'll-arrow';
+      arrow.textContent = '→';
+      node.appendChild(arrow);
+    }
+    viz.appendChild(node);
+  });
+  const nullNode = document.createElement('span');
+  nullNode.className = 'll-null';
+  nullNode.textContent = '→ null';
+  viz.appendChild(nullNode);
+}
+
+function addNode() {
+  if (llNodes.length >= 7) return;
+  llNodes.unshift(llCounter++);
+  renderLL();
+}
+
+function removeNode() {
+  if (llNodes.length === 0) return;
+  llNodes.shift();
+  renderLL();
+}
+
+renderLL();
+
+
+function renderTree() {
+  const viz = document.getElementById('treeViz');
+  const levels = [[50], [30, 70], [20, 40, 60, 80], [15, 25, 35, 45]];
+  viz.innerHTML = '';
+  levels.forEach((level, li) => {
+    if (li > 0) {
+      const conn = document.createElement('div');
+      conn.className = 'tree-connector';
+      level.forEach(() => {
+        const line = document.createElement('div');
+        line.className = 'tree-line';
+        conn.appendChild(line);
+      });
+      viz.appendChild(conn);
+    }
+    const row = document.createElement('div');
+    row.className = 'tree-level';
+    level.forEach(val => {
+      const node = document.createElement('div');
+      node.className = 'tree-node' + (li === 0 ? ' root' : '');
+      node.textContent = val;
+      node.title = `Value: ${val}`;
+      row.appendChild(node);
+    });
+    viz.appendChild(row);
+  });
+}
+
+renderTree();
+
+
+const questions = [
+  {
+    q: "What is the time complexity of accessing an element in an array by index?",
+    opts: ["O(n)", "O(log n)", "O(1)", "O(n²)"],
+    ans: 2,
+    exp: "Arrays store elements in contiguous memory, so index-based access is always O(1) — constant time regardless of array size."
+  },
+  {
+    q: "Which data structure follows the LIFO (Last-In, First-Out) principle?",
+    opts: ["Queue", "Stack", "Linked List", "Graph"],
+    ans: 1,
+    exp: "A Stack uses LIFO — the last element pushed is the first to be popped. Common uses include function call stacks and undo operations."
+  },
+  {
+    q: "What is the worst-case time complexity of Quick Sort?",
+    opts: ["O(n log n)", "O(n)", "O(n²)", "O(log n)"],
+    ans: 2,
+    exp: "Quick Sort degrades to O(n²) when the pivot is always the smallest or largest element (e.g., already sorted array with naive pivot selection)."
+  },
+  {
+    q: "Which algorithm is most efficient for finding the shortest path in a weighted graph?",
+    opts: ["BFS", "DFS", "Dijkstra's Algorithm", "Binary Search"],
+    ans: 2,
+    exp: "Dijkstra's algorithm efficiently finds shortest paths from a source vertex in a weighted graph with non-negative edges, running in O(E log V) with a priority queue."
+  },
+  {
+    q: "What is the space complexity of Merge Sort?",
+    opts: ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+    ans: 2,
+    exp: "Merge Sort requires O(n) auxiliary space to store the merged sub-arrays during the combine step, unlike Heap Sort which sorts in place."
+  }
+];
+
+let currentQ = 0;
+let score = 0;
+let answered = false;
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('quizQ').textContent = q.q;
+  document.getElementById('quizProgress').textContent = `Question ${currentQ + 1} of ${questions.length} · Score: ${score}`;
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('quizNext').style.display = 'none';
+  answered = false;
+
+  const opts = document.getElementById('quizOpts');
+  opts.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.innerHTML = `<span class="opt-label">${String.fromCharCode(65+i)}</span> ${opt}`;
+    btn.onclick = () => answer(i, btn);
+    opts.appendChild(btn);
+  });
+}
+
+function answer(idx, btn) {
+  if (answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const fb = document.getElementById('quizFeedback');
+  const allOpts = document.querySelectorAll('.quiz-opt');
+
+  allOpts.forEach(b => b.style.pointerEvents = 'none');
+  allOpts[q.ans].classList.add('correct');
+
+  if (idx === q.ans) {
+    score++;
+    btn.classList.add('correct');
+    fb.className = 'quiz-feedback show correct-fb';
+    fb.textContent = '✓ Correct! ' + q.exp;
+  } else {
+    btn.classList.add('wrong');
+    fb.className = 'quiz-feedback show wrong-fb';
+    fb.textContent = '✗ Incorrect. ' + q.exp;
+  }
+
+  document.getElementById('quizProgress').textContent = `Question ${currentQ + 1} of ${questions.length} · Score: ${score}`;
+  document.getElementById('quizNext').style.display = currentQ < questions.length - 1 ? 'block' : 'none';
+
+  if (currentQ === questions.length - 1 && answered) {
+    setTimeout(() => {
+      document.getElementById('quizQ').textContent = `Quiz Complete! You scored ${score}/${questions.length}.`;
+      document.getElementById('quizOpts').innerHTML = '';
+      fb.className = 'quiz-feedback show correct-fb';
+      fb.textContent = score >= 4 ? '🎉 Excellent mastery of DSA concepts!' : score >= 3 ? '👍 Good understanding — review the topics you missed.' : '📚 Keep studying — revisit the sections above and try again.';
+    }, 600);
+  }
+}
+
+function nextQuestion() {
+  currentQ++;
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+<!-- ── DETAIL MODAL ── -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-header">
+      <div class="modal-icon" id="mIcon"></div>
+      <div class="modal-title-block">
+        <div class="modal-title" id="mTitle"></div>
+        <div class="modal-subtitle" id="mSubtitle"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchTab('overview',this)">Overview</button>
+      <button class="modal-tab" onclick="switchTab('code',this)">Code</button>
+      <button class="modal-tab" onclick="switchTab('problems',this)">Problems</button>
+      <button class="modal-tab" onclick="switchTab('exercise',this)">Exercise</button>
+    </div>
+    <div class="modal-body">
+      <div class="tab-pane active" id="tab-overview"></div>
+      <div class="tab-pane" id="tab-code"></div>
+      <div class="tab-pane" id="tab-problems"></div>
+      <div class="tab-pane" id="tab-exercise"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────
+const DS_DATA = {
+  array: {
+    icon: '▦', title: 'Array', subtitle: 'Linear · Contiguous Memory',
+    overview: {
+      desc: `An array is the most fundamental data structure — a fixed-size, contiguous block of memory where every element occupies the same amount of space and is directly addressable via its integer index. Because the memory address of any element can be computed as <em>base + index × element_size</em>, random access is always constant time. Arrays underpin almost every other data structure: stacks, queues, heaps, and hash tables can all be implemented on top of an array.`,
+      props: [
+        {label:'Access', value:'O(1)', cls:'green'},
+        {label:'Search (unsorted)', value:'O(n)', cls:'red'},
+        {label:'Insert (at end)', value:'O(1) amortised', cls:'green'},
+        {label:'Insert (at middle)', value:'O(n)', cls:'red'},
+      ],
+      useWhen: `Use an array when you need fast random access by index, when the size is known or bounded, or when cache locality matters (sequential iteration is extremely cache-friendly). Prefer dynamic arrays (e.g. Python list / JS Array) when size is uncertain.`
+    },
+    code: {
+      label: 'Python — Common Array Operations',
+      html: `<span class="cm"># Create and access</span>
+arr = [<span class="nb">5</span>, <span class="nb">2</span>, <span class="nb">8</span>, <span class="nb">1</span>, <span class="nb">9</span>, <span class="nb">3</span>]
+<span class="fn">print</span>(arr[<span class="nb">0</span>])       <span class="cm"># O(1) — 5</span>
+
+<span class="cm"># Insert / append</span>
+arr.<span class="fn">append</span>(<span class="nb">7</span>)      <span class="cm"># O(1) amortised</span>
+arr.<span class="fn">insert</span>(<span class="nb">2</span>, <span class="nb">99</span>)  <span class="cm"># O(n) — shifts elements right</span>
+
+<span class="cm"># Delete</span>
+arr.<span class="fn">pop</span>()           <span class="cm"># O(1) — remove last</span>
+arr.<span class="fn">pop</span>(<span class="nb">1</span>)         <span class="cm"># O(n) — remove at index</span>
+
+<span class="cm"># Two-pointer technique (reverse in place)</span>
+<span class="kw">def</span> <span class="fn">reverse</span>(arr):
+    l, r = <span class="nb">0</span>, <span class="fn">len</span>(arr) - <span class="nb">1</span>
+    <span class="kw">while</span> l &lt; r:
+        arr[l], arr[r] = arr[r], arr[l]
+        l += <span class="nb">1</span>; r -= <span class="nb">1</span>
+
+<span class="cm"># Sliding window — max sum of size k</span>
+<span class="kw">def</span> <span class="fn">max_sum</span>(arr, k):
+    window = <span class="fn">sum</span>(arr[:k])
+    best = window
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(k, <span class="fn">len</span>(arr)):
+        window += arr[i] - arr[i - k]
+        best = <span class="fn">max</span>(best, window)
+    <span class="kw">return</span> best`
+    },
+    problems: [
+      { title:'Two Sum', diff:'easy',
+        desc:'Given an array of integers nums and a target integer, return the indices of the two numbers that add up to target.',
+        approach:'Use a hash map to store each number\'s index as you iterate. For each element x, check if (target − x) already exists in the map. This gives O(n) time and O(n) space versus the O(n²) brute-force.' },
+      { title:'Maximum Subarray (Kadane\'s Algorithm)', diff:'medium',
+        desc:'Find the contiguous subarray within a 1D array of integers which has the largest sum.',
+        approach:'Track current_sum and max_sum. At each step, current_sum = max(nums[i], current_sum + nums[i]). If extending hurts, start fresh. O(n) time, O(1) space.' },
+      { title:'Trapping Rain Water', diff:'hard',
+        desc:'Given an array representing elevation heights, compute how much water can be trapped after raining.',
+        approach:'Use two pointers (l, r). Maintain left_max and right_max. Move the pointer with the smaller max inward — the trapped water at that cell is max − height[pointer]. O(n) time, O(1) space.' }
+    ],
+    exercises: [
+      { q:'What is the time complexity of accessing arr[500] in an array of 1,000,000 elements?', opts:['O(n)','O(log n)','O(1)','O(500)'], ans:2, exp:'Array access by index is always O(1) because the memory address is computed directly: base + index × size. No iteration needed.' },
+      { q:'Which technique is ideal for finding a subarray with a fixed-length maximum sum?', opts:['Divide & Conquer','Two Pointers','Sliding Window','Binary Search'], ans:2, exp:'Sliding Window maintains a running sum of the current window and slides it across, updating in O(1) per step — total O(n).' },
+      { q:'Inserting an element at the beginning of an unsorted array of n elements takes:', opts:['O(1)','O(log n)','O(n)','O(n²)'], ans:2, exp:'Every element must shift one position to the right to make room, so it is O(n).' }
+    ]
+  },
+
+  linkedlist: {
+    icon: '⇌', title: 'Linked List', subtitle: 'Linear · Node-Pointer Chain',
+    overview: {
+      desc: `A linked list is a sequence of <em>nodes</em> where each node holds a value and a pointer (reference) to the next node. Unlike arrays, nodes do not occupy contiguous memory, so random access requires traversal from the head. In exchange, insertion and deletion at the head (or at a known pointer) are O(1) — no shifting required. Variants include <strong>singly linked</strong> (one pointer forward), <strong>doubly linked</strong> (forward + backward pointers), and <strong>circular</strong> lists.`,
+      props: [
+        {label:'Access by index', value:'O(n)', cls:'red'},
+        {label:'Insert at head', value:'O(1)', cls:'green'},
+        {label:'Insert at tail', value:'O(n) / O(1)*', cls:'blue'},
+        {label:'Delete (known node)', value:'O(1)', cls:'green'},
+      ],
+      useWhen: `Prefer a linked list over an array when you need frequent insertions/deletions at arbitrary positions and do not need random access. Doubly linked lists back LRU caches, browser history, and the undo stack in many editors. (*O(1) tail insert if you maintain a tail pointer.)`
+    },
+    code: {
+      label: 'Python — Singly Linked List',
+      html: `<span class="kw">class</span> <span class="fn">Node</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>, val):
+        <span class="kw">self</span>.val  = val
+        <span class="kw">self</span>.next = <span class="kw">None</span>
+
+<span class="kw">class</span> <span class="fn">LinkedList</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>):
+        <span class="kw">self</span>.head = <span class="kw">None</span>
+
+    <span class="kw">def</span> <span class="fn">prepend</span>(<span class="kw">self</span>, val):   <span class="cm"># O(1)</span>
+        node = <span class="fn">Node</span>(val)
+        node.next = <span class="kw">self</span>.head
+        <span class="kw">self</span>.head = node
+
+    <span class="kw">def</span> <span class="fn">delete</span>(<span class="kw">self</span>, val):    <span class="cm"># O(n)</span>
+        curr = <span class="kw">self</span>.head
+        <span class="kw">if</span> curr <span class="kw">and</span> curr.val == val:
+            <span class="kw">self</span>.head = curr.next; <span class="kw">return</span>
+        <span class="kw">while</span> curr.next:
+            <span class="kw">if</span> curr.next.val == val:
+                curr.next = curr.next.next; <span class="kw">return</span>
+            curr = curr.next
+
+    <span class="kw">def</span> <span class="fn">reverse</span>(<span class="kw">self</span>):         <span class="cm"># O(n)</span>
+        prev, curr = <span class="kw">None</span>, <span class="kw">self</span>.head
+        <span class="kw">while</span> curr:
+            nxt       = curr.next
+            curr.next = prev
+            prev, curr = curr, nxt
+        <span class="kw">self</span>.head = prev`
+    },
+    problems: [
+      { title:'Reverse a Linked List', diff:'easy',
+        desc:'Given the head of a singly linked list, reverse it in place and return the new head.',
+        approach:'Use three pointers: prev=None, curr=head, next. In each step save next, point curr.next to prev, advance both. O(n) time, O(1) space.' },
+      { title:'Detect a Cycle (Floyd\'s Algorithm)', diff:'medium',
+        desc:'Given a linked list, determine if it has a cycle.',
+        approach:'Use two pointers: slow moves 1 step, fast moves 2 steps. If they ever meet, a cycle exists. O(n) time, O(1) space — avoids a hash set.' },
+      { title:'Merge K Sorted Lists', diff:'hard',
+        desc:'Merge k sorted linked lists into one sorted linked list.',
+        approach:'Use a min-heap of size k. Push the head of each list. Pop the minimum node, add to result, push its next. O(n log k) time.' }
+    ],
+    exercises: [
+      { q:'Why is insertion at the head of a linked list O(1) while insertion at the head of an array is O(n)?', opts:['Arrays use more memory','Linked list nodes are smaller','Arrays must shift all elements; linked lists just update a pointer','Linked lists are faster at everything'], ans:2, exp:'Inserting at the head of an array requires shifting every element one slot to the right (O(n)). A linked list only needs to update the new node\'s next pointer and the head reference — no data movement.' },
+      { q:'Which algorithm detects a cycle in a linked list using O(1) extra space?', opts:['Hash Set tracking','Floyd\'s Tortoise and Hare','DFS traversal','Binary Search'], ans:1, exp:'Floyd\'s algorithm uses slow (1 step) and fast (2 steps) pointers. If a cycle exists they will eventually meet, using only two pointer variables — O(1) space.' },
+      { q:'A doubly linked list node contains:', opts:['One pointer to next','Two pointers: next and prev','A value and an array index','A hash of its value'], ans:1, exp:'A doubly linked list node stores a value plus two pointers: next (forward) and prev (backward), enabling O(1) traversal in both directions.' }
+    ]
+  },
+
+  stack: {
+    icon: '↑', title: 'Stack', subtitle: 'Linear · LIFO',
+    overview: {
+      desc: `A stack is a Last-In, First-Out (LIFO) abstract data type. Only the <em>top</em> element is accessible — you can <strong>push</strong> (add) to the top and <strong>pop</strong> (remove) from the top in O(1). Stacks model any process where the most recent item must be resolved first: function call frames, expression evaluation, backtracking in DFS, and undo/redo in editors.`,
+      props: [
+        {label:'Push', value:'O(1)', cls:'green'},
+        {label:'Pop', value:'O(1)', cls:'green'},
+        {label:'Peek (top)', value:'O(1)', cls:'green'},
+        {label:'Search', value:'O(n)', cls:'red'},
+      ],
+      useWhen: `Use a stack when you need to reverse the order of operations, track the most-recent item, or solve problems with matching pairs (brackets, tags). The runtime call stack itself is a stack — recursive algorithms implicitly use one.`
+    },
+    code: {
+      label: 'Python — Stack & Classic Applications',
+      html: `<span class="cm"># Python list as stack (amortised O(1))</span>
+stack = []
+stack.<span class="fn">append</span>(<span class="nb">1</span>)   <span class="cm"># push</span>
+stack.<span class="fn">append</span>(<span class="nb">2</span>)
+top = stack[-<span class="nb">1</span>]   <span class="cm"># peek  → 2</span>
+stack.<span class="fn">pop</span>()       <span class="cm"># pop   → 2</span>
+
+<span class="cm"># Valid Parentheses</span>
+<span class="kw">def</span> <span class="fn">is_valid</span>(s):
+    stack, pairs = [], {<span class="st">')'</span>:<span class="st">'('</span>, <span class="st">']'</span>:<span class="st">'['</span>, <span class="st">'}'</span>:<span class="st">'{'</span>}
+    <span class="kw">for</span> ch <span class="kw">in</span> s:
+        <span class="kw">if</span> ch <span class="kw">in</span> <span class="st">'([{'</span>: stack.<span class="fn">append</span>(ch)
+        <span class="kw">elif not</span> stack <span class="kw">or</span> stack[-<span class="nb">1</span>] != pairs[ch]:
+            <span class="kw">return False</span>
+        <span class="kw">else</span>: stack.<span class="fn">pop</span>()
+    <span class="kw">return not</span> stack
+
+<span class="cm"># Monotonic stack — Next Greater Element</span>
+<span class="kw">def</span> <span class="fn">next_greater</span>(nums):
+    res = [-<span class="nb">1</span>] * <span class="fn">len</span>(nums)
+    stack = []  <span class="cm"># stores indices</span>
+    <span class="kw">for</span> i, v <span class="kw">in</span> <span class="fn">enumerate</span>(nums):
+        <span class="kw">while</span> stack <span class="kw">and</span> nums[stack[-<span class="nb">1</span>]] &lt; v:
+            res[stack.<span class="fn">pop</span>()] = v
+        stack.<span class="fn">append</span>(i)
+    <span class="kw">return</span> res`
+    },
+    problems: [
+      { title:'Valid Parentheses', diff:'easy',
+        desc:'Given a string of brackets, determine if it is valid (every open bracket has a matching close bracket in the right order).',
+        approach:'Push open brackets onto the stack. When you see a closing bracket, check if the top of the stack is the matching opener. If stack is empty at the end, it\'s valid. O(n) time, O(n) space.' },
+      { title:'Min Stack', diff:'medium',
+        desc:'Design a stack that supports push, pop, top, and retrieving the minimum element — all in O(1).',
+        approach:'Maintain a secondary "min stack". On push, also push the current minimum (min of new value vs. current min top). On pop, also pop the min stack.' },
+      { title:'Largest Rectangle in Histogram', diff:'hard',
+        desc:'Given an array of bar heights, find the area of the largest rectangle.',
+        approach:'Use a monotonic increasing stack of indices. When a shorter bar is encountered, pop and compute the rectangle width using the new stack top as left boundary. O(n) time.' }
+    ],
+    exercises: [
+      { q:'Evaluate "(()())". Is it valid according to the parentheses-matching algorithm?', opts:['Yes — stack ends empty','No — unmatched bracket','Yes — but only because it starts with (','Cannot determine'], ans:0, exp:'"(()())" — push (, push (, pop for ), push (, pop for ), pop for ). Stack ends empty → valid.' },
+      { q:'A Min Stack achieves O(1) getMin() by:', opts:['Sorting on every push','Storing the current minimum alongside each element','Scanning the full stack','Using a hash map'], ans:1, exp:'A parallel min-stack records the minimum at the time of each push. Pop both stacks together. No scanning needed.' },
+      { q:'Which traversal algorithm implicitly uses a stack?', opts:['BFS','Level-order traversal','DFS','Dijkstra\'s'], ans:2, exp:'DFS explores as deep as possible before backtracking. Recursive DFS uses the call stack; iterative DFS uses an explicit stack.' }
+    ]
+  },
+
+  queue: {
+    icon: '→', title: 'Queue', subtitle: 'Linear · FIFO',
+    overview: {
+      desc: `A queue is a First-In, First-Out (FIFO) abstract data type. Elements are added at the <em>rear</em> (enqueue) and removed from the <em>front</em> (dequeue), both in O(1). Queues model real-world waiting lines: network packets, print spoolers, CPU scheduling, and BFS traversal all rely on queues. Special variants include the <strong>deque</strong> (double-ended queue) and the <strong>priority queue</strong> (heap-backed).`,
+      props: [
+        {label:'Enqueue', value:'O(1)', cls:'green'},
+        {label:'Dequeue', value:'O(1)', cls:'green'},
+        {label:'Peek (front)', value:'O(1)', cls:'green'},
+        {label:'Search', value:'O(n)', cls:'red'},
+      ],
+      useWhen: `Use a queue for BFS graph traversal, level-order tree traversal, task scheduling, and any producer-consumer problem. Use a deque (collections.deque in Python) for O(1) operations at both ends — it's the sliding window technique's best friend.`
+    },
+    code: {
+      label: 'Python — Queue & BFS',
+      html: `<span class="kw">from</span> collections <span class="kw">import</span> deque
+
+<span class="cm"># Basic operations</span>
+q = <span class="fn">deque</span>()
+q.<span class="fn">append</span>(<span class="nb">1</span>)    <span class="cm"># enqueue rear   O(1)</span>
+q.<span class="fn">appendleft</span>(<span class="nb">0</span>) <span class="cm"># enqueue front  O(1)</span>
+q.<span class="fn">popleft</span>()    <span class="cm"># dequeue front  O(1)</span>
+q.<span class="fn">pop</span>()        <span class="cm"># dequeue rear   O(1)</span>
+
+<span class="cm"># BFS — shortest path on grid</span>
+<span class="kw">def</span> <span class="fn">bfs</span>(grid, start, end):
+    rows, cols = <span class="fn">len</span>(grid), <span class="fn">len</span>(grid[<span class="nb">0</span>])
+    queue = <span class="fn">deque</span>([(start, <span class="nb">0</span>)])
+    visited = {start}
+    dirs = [(<span class="nb">0</span>,<span class="nb">1</span>),(<span class="nb">0</span>,-<span class="nb">1</span>),(<span class="nb">1</span>,<span class="nb">0</span>),(-<span class="nb">1</span>,<span class="nb">0</span>)]
+    <span class="kw">while</span> queue:
+        (r, c), dist = queue.<span class="fn">popleft</span>()
+        <span class="kw">if</span> (r,c) == end: <span class="kw">return</span> dist
+        <span class="kw">for</span> dr, dc <span class="kw">in</span> dirs:
+            nr, nc = r+dr, c+dc
+            <span class="kw">if</span> <span class="nb">0</span>&lt;=nr&lt;rows <span class="kw">and</span> <span class="nb">0</span>&lt;=nc&lt;cols <span class="kw">and</span> (nr,nc) <span class="kw">not in</span> visited:
+                visited.<span class="fn">add</span>((nr,nc))
+                queue.<span class="fn">append</span>(((nr,nc), dist+<span class="nb">1</span>))
+    <span class="kw">return</span> -<span class="nb">1</span>`
+    },
+    problems: [
+      { title:'Number of Islands', diff:'medium',
+        desc:'Given a 2D grid of \'1\' (land) and \'0\' (water), count the number of islands.',
+        approach:'For each unvisited \'1\', launch BFS/DFS marking all connected land cells as visited. Count each launch. O(m×n) time.' },
+      { title:'Sliding Window Maximum', diff:'hard',
+        desc:'Given an array and window size k, return the max in each window of size k.',
+        approach:'Use a monotonic deque storing indices of potentially useful elements. Remove from front if out of window, from rear if smaller than current. Front is always the max. O(n) time.' },
+      { title:'Binary Tree Level Order Traversal', diff:'easy',
+        desc:'Return the level-order (BFS) traversal of a binary tree as a list of lists.',
+        approach:'Enqueue root. Each iteration, process all nodes in the current queue (that\'s one level), enqueue their children for the next level. O(n) time.' }
+    ],
+    exercises: [
+      { q:'Why is Python\'s list.pop(0) bad for implementing a queue?', opts:['It raises an error','It is O(n) — shifts all elements','It only works with numbers','It does not preserve FIFO'], ans:1, exp:'list.pop(0) is O(n) because every remaining element must shift left. Use collections.deque which has O(1) popleft().' },
+      { q:'BFS uses a queue because:', opts:['It needs LIFO ordering','Queues are faster than stacks','It explores level-by-level (FIFO) ensuring shortest-path in unweighted graphs','Queues use less memory'], ans:2, exp:'BFS visits nodes in the order they were discovered. A queue\'s FIFO property ensures nodes are processed level-by-level, guaranteeing the shortest path (in terms of edges) is found first.' },
+      { q:'A deque differs from a regular queue in that:', opts:['It is sorted','It allows O(1) insertion and removal at BOTH ends','It uses a linked list internally','It does not allow duplicates'], ans:1, exp:'A double-ended queue (deque) supports O(1) push/pop at both front and rear, making it useful for sliding window problems and palindrome checking.' }
+    ]
+  },
+
+  binarytree: {
+    icon: '⌥', title: 'Binary Tree', subtitle: 'Hierarchical · Recursive Structure',
+    overview: {
+      desc: `A binary tree is a hierarchical structure where each <em>node</em> has at most two children: <strong>left</strong> and <strong>right</strong>. The topmost node is the <em>root</em>; nodes with no children are <em>leaves</em>. A <strong>Binary Search Tree (BST)</strong> additionally enforces that left subtree values &lt; node &lt; right subtree values, enabling O(log n) average-case search. Key traversals: <em>inorder</em> (L→N→R), <em>preorder</em> (N→L→R), <em>postorder</em> (L→R→N), and <em>level-order</em> (BFS).`,
+      props: [
+        {label:'Search (balanced BST)', value:'O(log n)', cls:'blue'},
+        {label:'Insert (balanced BST)', value:'O(log n)', cls:'blue'},
+        {label:'Search (worst — skewed)', value:'O(n)', cls:'red'},
+        {label:'Height of balanced tree', value:'O(log n)', cls:'blue'},
+      ],
+      useWhen: `Use a BST for ordered data with frequent search, insert, and delete. Use a self-balancing variant (AVL or Red-Black tree) to guarantee O(log n) worst-case. Binary trees also model expression parsing, file system hierarchies, and decision trees.`
+    },
+    code: {
+      label: 'Python — BST & Traversals',
+      html: `<span class="kw">class</span> <span class="fn">TreeNode</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>, val):
+        <span class="kw">self</span>.val   = val
+        <span class="kw">self</span>.left  = <span class="kw">None</span>
+        <span class="kw">self</span>.right = <span class="kw">None</span>
+
+<span class="cm"># Inorder traversal — returns sorted values in a BST</span>
+<span class="kw">def</span> <span class="fn">inorder</span>(root):
+    <span class="kw">if not</span> root: <span class="kw">return</span> []
+    <span class="kw">return</span> <span class="fn">inorder</span>(root.left) + [root.val] + <span class="fn">inorder</span>(root.right)
+
+<span class="cm"># BST insert</span>
+<span class="kw">def</span> <span class="fn">insert</span>(root, val):
+    <span class="kw">if not</span> root: <span class="kw">return</span> <span class="fn">TreeNode</span>(val)
+    <span class="kw">if</span> val &lt; root.val:  root.left  = <span class="fn">insert</span>(root.left,  val)
+    <span class="kw">else</span>:               root.right = <span class="fn">insert</span>(root.right, val)
+    <span class="kw">return</span> root
+
+<span class="cm"># Max depth</span>
+<span class="kw">def</span> <span class="fn">max_depth</span>(root):
+    <span class="kw">if not</span> root: <span class="kw">return</span> <span class="nb">0</span>
+    <span class="kw">return</span> <span class="nb">1</span> + <span class="fn">max</span>(<span class="fn">max_depth</span>(root.left), <span class="fn">max_depth</span>(root.right))`
+    },
+    problems: [
+      { title:'Maximum Depth of Binary Tree', diff:'easy',
+        desc:'Given the root of a binary tree, return its maximum depth.',
+        approach:'Recursive: depth = 1 + max(depth(left), depth(right)). Base case: null node returns 0. O(n) time, O(h) stack space where h is height.' },
+      { title:'Validate Binary Search Tree', diff:'medium',
+        desc:'Given a binary tree, determine if it is a valid BST.',
+        approach:'Pass min/max bounds as you recurse. At each node check min < node.val < max, then recurse with updated bounds. Inorder traversal and checking sorted order also works.' },
+      { title:'Binary Tree Maximum Path Sum', diff:'hard',
+        desc:'Find the path in a binary tree that has the maximum sum. The path does not need to pass through the root.',
+        approach:'At each node compute: left_gain = max(0, dfs(left)), right_gain = max(0, dfs(right)). Update global max with node.val + left + right. Return node.val + max(left, right) to parent. O(n).' }
+    ],
+    exercises: [
+      { q:'What does an inorder traversal of a BST produce?', opts:['Reverse sorted order','Level-by-level output','Sorted ascending order','The path from root to leaves'], ans:2, exp:'Inorder (left → node → right) visits BST nodes in ascending sorted order by the BST property. This makes inorder traversal equivalent to sorting.' },
+      { q:'In the worst case, a BST degrades to O(n) search. This happens when:', opts:['The tree is perfectly balanced','All nodes are inserted in sorted order (skewed tree)','The root has no children','There are duplicate values'], ans:1, exp:'Inserting already-sorted values (e.g. 1,2,3,4,5) creates a skewed tree — effectively a linked list. Each search must traverse all n nodes. AVL or Red-Black trees prevent this.' },
+      { q:'Which traversal visits the root BEFORE its children?', opts:['Inorder','Postorder','Preorder','Level-order'], ans:2, exp:'Preorder visits: Root → Left → Right. Useful for creating a copy of the tree or serializing tree structure.' }
+    ]
+  },
+
+  hashtable: {
+    icon: '#', title: 'Hash Table', subtitle: 'Key-Value · Hash Function',
+    overview: {
+      desc: `A hash table (hash map) stores key-value pairs. A <em>hash function</em> maps each key to a bucket index. With a good hash function and low load factor, lookup, insert, and delete are all <strong>O(1) average</strong>. <em>Collisions</em> (two keys hashing to the same bucket) are handled by <strong>chaining</strong> (each bucket is a linked list) or <strong>open addressing</strong> (probe for the next empty slot). Worst-case with many collisions is O(n).`,
+      props: [
+        {label:'Insert', value:'O(1) avg', cls:'green'},
+        {label:'Lookup', value:'O(1) avg', cls:'green'},
+        {label:'Delete', value:'O(1) avg', cls:'green'},
+        {label:'Worst case', value:'O(n)', cls:'red'},
+      ],
+      useWhen: `Use a hash map whenever you need fast lookup by key: counting frequencies, checking membership, caching (memoization), grouping anagrams, finding pairs that satisfy a condition. They are the go-to tool for reducing O(n²) brute-force solutions to O(n).`
+    },
+    code: {
+      label: 'Python — Hash Map Patterns',
+      html: `<span class="cm"># dict is Python's built-in hash map</span>
+freq = {}
+<span class="kw">for</span> ch <span class="kw">in</span> <span class="st">"hello"</span>:
+    freq[ch] = freq.<span class="fn">get</span>(ch, <span class="nb">0</span>) + <span class="nb">1</span>
+<span class="cm"># {'h':1, 'e':1, 'l':2, 'o':1}</span>
+
+<span class="cm"># Two Sum in O(n)</span>
+<span class="kw">def</span> <span class="fn">two_sum</span>(nums, target):
+    seen = {}
+    <span class="kw">for</span> i, n <span class="kw">in</span> <span class="fn">enumerate</span>(nums):
+        complement = target - n
+        <span class="kw">if</span> complement <span class="kw">in</span> seen:
+            <span class="kw">return</span> [seen[complement], i]
+        seen[n] = i
+
+<span class="cm"># Group Anagrams</span>
+<span class="kw">from</span> collections <span class="kw">import</span> defaultdict
+<span class="kw">def</span> <span class="fn">group_anagrams</span>(words):
+    groups = <span class="fn">defaultdict</span>(list)
+    <span class="kw">for</span> w <span class="kw">in</span> words:
+        key = <span class="fn">tuple</span>(<span class="fn">sorted</span>(w))
+        groups[key].<span class="fn">append</span>(w)
+    <span class="kw">return</span> <span class="fn">list</span>(groups.<span class="fn">values</span>())`
+    },
+    problems: [
+      { title:'Two Sum', diff:'easy',
+        desc:'Find indices of two numbers in an array that add up to a target.',
+        approach:'As you iterate, store each number in a hash map. For each element, check if complement (target−num) is already in the map. O(n) time and space.' },
+      { title:'Longest Consecutive Sequence', diff:'medium',
+        desc:'Given an unsorted array, find the length of the longest consecutive integer sequence.',
+        approach:'Put all numbers in a set. For each number n where n−1 is NOT in the set (start of sequence), count consecutive n, n+1, n+2,... O(n) time.' },
+      { title:'LRU Cache', diff:'hard',
+        desc:'Design a data structure that supports get and put in O(1), evicting the least recently used entry when capacity is exceeded.',
+        approach:'Combine a hash map (O(1) lookup) with a doubly linked list (O(1) reorder). Map keys to list nodes; on access move node to front; on evict remove from rear.' }
+    ],
+    exercises: [
+      { q:'Two Sum is solved in O(n) using a hash map instead of O(n²) using nested loops. The trade-off is:', opts:['More time','O(n) extra space','Less accuracy','The hash map approach cannot handle duplicates'], ans:1, exp:'The hash map stores at most n entries — O(n) space. This is the classic time-space trade-off: spend O(n) memory to avoid the O(n²) time of checking every pair.' },
+      { q:'What causes a hash table\'s worst-case performance to become O(n)?', opts:['Using a sorted array as input','All keys hashing to the same bucket (collision)','The table being too large','Storing null values'], ans:1, exp:'If every key maps to the same bucket, all lookups must scan a chain of n elements — O(n). A good hash function distributes keys uniformly to avoid this.' },
+      { q:'collections.defaultdict(list) is useful for:', opts:['Counting character frequencies','Grouping items by key without KeyError','Sorting a dictionary','Inverting a mapping'], ans:1, exp:'defaultdict(list) automatically creates an empty list for any missing key. This avoids manual "if key not in dict" checks when grouping items — perfect for group-anagram style problems.' }
+    ]
+  },
+
+  graph: {
+    icon: '⬡', title: 'Graph', subtitle: 'Vertices & Edges · Networks',
+    overview: {
+      desc: `A graph G = (V, E) consists of a set of <em>vertices</em> (nodes) and <em>edges</em> connecting them. Graphs can be <strong>directed</strong> or <strong>undirected</strong>, <strong>weighted</strong> or <strong>unweighted</strong>, and may contain cycles. Representation: an <strong>adjacency list</strong> (array of lists, O(V+E) space) is efficient for sparse graphs; an <strong>adjacency matrix</strong> (V×V array, O(V²) space) is better for dense graphs or when edge queries are frequent.`,
+      props: [
+        {label:'BFS / DFS', value:'O(V + E)', cls:'blue'},
+        {label:'Dijkstra (sparse)', value:'O(E log V)', cls:'blue'},
+        {label:'Adj. list space', value:'O(V + E)', cls:'blue'},
+        {label:'Adj. matrix space', value:'O(V²)', cls:'red'},
+      ],
+      useWhen: `Use a graph for any relationship or connectivity problem: social networks (friends), maps (roads), dependencies (build systems), web link analysis, or network flow. BFS for shortest-path in unweighted graphs; Dijkstra for weighted; Bellman-Ford for negative edges.`
+    },
+    code: {
+      label: 'Python — BFS & DFS on Adjacency List',
+      html: `<span class="kw">from</span> collections <span class="kw">import</span> deque, defaultdict
+
+graph = <span class="fn">defaultdict</span>(list)
+<span class="kw">for</span> u, v <span class="kw">in</span> [(<span class="nb">0</span>,<span class="nb">1</span>),(<span class="nb">0</span>,<span class="nb">2</span>),(<span class="nb">1</span>,<span class="nb">3</span>),(<span class="nb">2</span>,<span class="nb">3</span>),(<span class="nb">3</span>,<span class="nb">4</span>)]:
+    graph[u].<span class="fn">append</span>(v)
+    graph[v].<span class="fn">append</span>(u)  <span class="cm"># undirected</span>
+
+<span class="cm"># BFS — shortest path (unweighted)</span>
+<span class="kw">def</span> <span class="fn">bfs</span>(start, end):
+    queue, visited = <span class="fn">deque</span>([(start,[start])]), {start}
+    <span class="kw">while</span> queue:
+        node, path = queue.<span class="fn">popleft</span>()
+        <span class="kw">if</span> node == end: <span class="kw">return</span> path
+        <span class="kw">for</span> nb <span class="kw">in</span> graph[node]:
+            <span class="kw">if</span> nb <span class="kw">not in</span> visited:
+                visited.<span class="fn">add</span>(nb)
+                queue.<span class="fn">append</span>((nb, path+[nb]))
+
+<span class="cm"># DFS — cycle detection</span>
+<span class="kw">def</span> <span class="fn">has_cycle</span>(n, edges):
+    adj = <span class="fn">defaultdict</span>(list)
+    <span class="kw">for</span> u,v <span class="kw">in</span> edges: adj[u].<span class="fn">append</span>(v)
+    visited, rec_stack = <span class="fn">set</span>(), <span class="fn">set</span>()
+    <span class="kw">def</span> <span class="fn">dfs</span>(node):
+        visited.<span class="fn">add</span>(node); rec_stack.<span class="fn">add</span>(node)
+        <span class="kw">for</span> nb <span class="kw">in</span> adj[node]:
+            <span class="kw">if</span> nb <span class="kw">not in</span> visited <span class="kw">and</span> <span class="fn">dfs</span>(nb): <span class="kw">return True</span>
+            <span class="kw">if</span> nb <span class="kw">in</span> rec_stack: <span class="kw">return True</span>
+        rec_stack.<span class="fn">remove</span>(node); <span class="kw">return False</span>
+    <span class="kw">return</span> <span class="fn">any</span>(<span class="fn">dfs</span>(i) <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(n) <span class="kw">if</span> i <span class="kw">not in</span> visited)`
+    },
+    problems: [
+      { title:'Number of Connected Components', diff:'easy',
+        desc:'Given n nodes and a list of edges, find the number of connected components.',
+        approach:'Use Union-Find or BFS/DFS. Each time you start a DFS on an unvisited node, increment the component counter and mark all reachable nodes. O(V+E).' },
+      { title:'Course Schedule (Topological Sort)', diff:'medium',
+        desc:'Given course prerequisites, determine if you can finish all courses (detect cycle in directed graph).',
+        approach:'Build directed adjacency list. Run DFS with a recursion stack. If you revisit a node in the current path, a cycle exists → impossible. Kahn\'s BFS algorithm (in-degree) also works.' },
+      { title:'Word Ladder', diff:'hard',
+        desc:'Find the shortest transformation sequence from beginWord to endWord, changing one letter at a time.',
+        approach:'BFS where each word is a node and edges connect words differing by one letter. Pre-build a pattern map (e.g. "*ot" → [hot, dot]) for O(1) neighbor lookup. O(M²×N) time.' }
+    ],
+    exercises: [
+      { q:'BFS is preferred over DFS for finding the shortest path in an unweighted graph because:', opts:['BFS uses less memory','BFS explores level by level — first path found is shortest','DFS is too slow','DFS cannot handle cycles'], ans:1, exp:'BFS explores all nodes at distance d before any at d+1. The first time it reaches the target, it\'s guaranteed to be via the shortest path (fewest edges).' },
+      { q:'An adjacency list is preferred over an adjacency matrix when:', opts:['The graph is dense (many edges)','Fast edge-existence queries are needed','The graph is sparse (few edges)','The graph is weighted'], ans:2, exp:'An adjacency list uses O(V+E) space — ideal for sparse graphs. An adjacency matrix always uses O(V²) space, wasting memory when most entries are 0.' },
+      { q:'Topological sort is only possible on:', opts:['Undirected graphs','Any connected graph','Directed Acyclic Graphs (DAGs)','Weighted graphs'], ans:2, exp:'Topological sort produces a linear ordering of vertices such that every directed edge u→v has u before v. This requires no cycles — i.e., the graph must be a DAG.' }
+    ]
+  },
+
+  heap: {
+    icon: '▲', title: 'Heap', subtitle: 'Complete Binary Tree · Priority Queue',
+    overview: {
+      desc: `A heap is a <em>complete binary tree</em> stored as an array (node i has children at 2i+1 and 2i+2). In a <strong>min-heap</strong>, every parent ≤ its children, so the minimum is always at the root (index 0). In a <strong>max-heap</strong>, every parent ≥ its children. Insertion adds to the end and <em>sifts up</em>; deletion of the root swaps with the last element and <em>sifts down</em> — both O(log n). Building a heap from n elements is O(n) (not O(n log n)).`,
+      props: [
+        {label:'Peek min/max', value:'O(1)', cls:'green'},
+        {label:'Insert', value:'O(log n)', cls:'blue'},
+        {label:'Extract min/max', value:'O(log n)', cls:'blue'},
+        {label:'Build heap', value:'O(n)', cls:'green'},
+      ],
+      useWhen: `Use a heap (priority queue) when you repeatedly need the smallest or largest element: Dijkstra's shortest path, A* search, scheduling tasks by priority, median maintenance with two heaps, or finding the top-k elements in a stream.`
+    },
+    code: {
+      label: 'Python — heapq (min-heap)',
+      html: `<span class="kw">import</span> heapq
+
+<span class="cm"># heapq is a min-heap in Python</span>
+h = [<span class="nb">5</span>, <span class="nb">3</span>, <span class="nb">8</span>, <span class="nb">1</span>, <span class="nb">4</span>]
+heapq.<span class="fn">heapify</span>(h)       <span class="cm"># O(n)  → [1, 3, 8, 5, 4]</span>
+heapq.<span class="fn">heappush</span>(h, <span class="nb">2</span>)   <span class="cm"># O(log n)</span>
+smallest = heapq.<span class="fn">heappop</span>(h)  <span class="cm"># O(log n) → 1</span>
+
+<span class="cm"># Max-heap: negate values</span>
+maxh = [-v <span class="kw">for</span> v <span class="kw">in</span> [<span class="nb">5</span>,<span class="nb">3</span>,<span class="nb">8</span>,<span class="nb">1</span>]]
+heapq.<span class="fn">heapify</span>(maxh)
+largest = -heapq.<span class="fn">heappop</span>(maxh)   <span class="cm"># → 8</span>
+
+<span class="cm"># Top-k largest elements — O(n log k)</span>
+<span class="kw">def</span> <span class="fn">top_k</span>(nums, k):
+    <span class="kw">return</span> heapq.<span class="fn">nlargest</span>(k, nums)
+
+<span class="cm"># Median of data stream (two heaps)</span>
+<span class="kw">class</span> <span class="fn">MedianFinder</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>):
+        <span class="kw">self</span>.lo = []   <span class="cm"># max-heap (negated)</span>
+        <span class="kw">self</span>.hi = []   <span class="cm"># min-heap</span>
+    <span class="kw">def</span> <span class="fn">addNum</span>(<span class="kw">self</span>, num):
+        heapq.<span class="fn">heappush</span>(<span class="kw">self</span>.lo, -num)
+        heapq.<span class="fn">heappush</span>(<span class="kw">self</span>.hi, -heapq.<span class="fn">heappop</span>(<span class="kw">self</span>.lo))
+        <span class="kw">if</span> <span class="fn">len</span>(<span class="kw">self</span>.lo) &lt; <span class="fn">len</span>(<span class="kw">self</span>.hi):
+            heapq.<span class="fn">heappush</span>(<span class="kw">self</span>.lo, -heapq.<span class="fn">heappop</span>(<span class="kw">self</span>.hi))`
+    },
+    problems: [
+      { title:'Kth Largest Element', diff:'medium',
+        desc:'Find the kth largest element in an unsorted array without fully sorting it.',
+        approach:'Maintain a min-heap of size k. For each element, push it; if heap exceeds size k, pop the smallest. The heap\'s root is the kth largest. O(n log k) time.' },
+      { title:'Merge K Sorted Arrays', diff:'medium',
+        desc:'Merge k sorted arrays (or linked lists) into a single sorted output.',
+        approach:'Push the first element of each list into a min-heap with (value, list_index, element_index). Pop the min, push its successor. O(n log k) time.' },
+      { title:'Find Median from Data Stream', diff:'hard',
+        desc:'Design a structure that supports adding integers and returning the current median at any time.',
+        approach:'Use two heaps: a max-heap for the lower half and a min-heap for the upper half. Balance their sizes. Median = top of larger heap or average of both tops. O(log n) add, O(1) find.' }
+    ],
+    exercises: [
+      { q:'What is the time complexity of finding the minimum in a min-heap?', opts:['O(n)','O(log n)','O(1)','O(n log n)'], ans:2, exp:'In a min-heap the minimum is always at the root (index 0). Reading it is O(1) — no traversal needed.' },
+      { q:'Building a heap from an unsorted array of n elements takes:', opts:['O(n log n)','O(n²)','O(n)','O(log n)'], ans:2, exp:'Heapify bottom-up is O(n). Although it seems like n sift-downs each taking O(log n), most nodes are near the bottom and their sift-down paths are short. The amortised total is O(n).' },
+      { q:'Python\'s heapq module implements a:', opts:['Max-heap','Min-heap','Sorted set','Balanced BST'], ans:1, exp:'Python\'s heapq is a min-heap: heappop() always returns the smallest element. To simulate a max-heap, negate your values before pushing.' }
+    ]
+  }
+};
+
+// ── MODAL LOGIC ──────────────────────────────────────────────────────────
+let currentExercise = { key: null, idx: 0, score: 0, answered: false };
+
+function openModal(key) {
+  const d = DS_DATA[key];
+  if (!d) return;
+
+  document.getElementById('mIcon').textContent    = d.icon;
+  document.getElementById('mTitle').textContent   = d.title;
+  document.getElementById('mSubtitle').textContent = d.subtitle;
+
+  // Reset tabs
+  document.querySelectorAll('.modal-tab').forEach((t,i) => t.classList.toggle('active', i===0));
+  document.querySelectorAll('.tab-pane').forEach((p,i) => p.classList.toggle('active', i===0));
+
+  buildOverview(d);
+  buildCode(d);
+  buildProblems(d);
+
+  currentExercise = { key, idx:0, score:0, answered:false };
+  buildExercise(d);
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+function buildOverview(d) {
+  const o = d.overview;
+  let propsHTML = o.props.map(p => `
+    <div class="prop-box">
+      <div class="prop-label">${p.label}</div>
+      <div class="prop-value ${p.cls}">${p.value}</div>
+    </div>`).join('');
+
+  document.getElementById('tab-overview').innerHTML = `
+    <p class="overview-desc">${o.desc}</p>
+    <div class="overview-props">${propsHTML}</div>
+    <div class="use-when"><strong>When to Use</strong>${o.useWhen}</div>`;
+}
+
+function buildCode(d) {
+  document.getElementById('tab-code').innerHTML = `
+    <div class="code-label">${d.code.label}</div>
+    <div class="code-block"><pre>${d.code.html}</pre></div>`;
+}
+
+function buildProblems(d) {
+  const cards = d.problems.map((p,i) => `
+    <div class="problem-card">
+      <div class="problem-header" onclick="toggleProblem(${i})">
+        <span class="problem-difficulty diff-${p.diff}">${p.diff}</span>
+        <span class="problem-title">${p.title}</span>
+        <span class="problem-toggle" id="ptoggle-${i}">▸</span>
+      </div>
+      <div class="problem-body" id="pbody-${i}">
+        <div>${p.desc}</div>
+        <div class="approach"><strong>Approach &amp; Hint</strong>${p.approach}</div>
+      </div>
+    </div>`).join('');
+  document.getElementById('tab-problems').innerHTML = cards;
+}
+
+function toggleProblem(i) {
+  const body = document.getElementById('pbody-' + i);
+  const tog  = document.getElementById('ptoggle-' + i);
+  const open = body.classList.toggle('open');
+  tog.textContent = open ? '▾' : '▸';
+}
+
+function buildExercise(d) {
+  renderExQ(d);
+}
+
+function renderExQ(d) {
+  const ex = d.exercises[currentExercise.idx];
+  if (!ex) {
+    document.getElementById('tab-exercise').innerHTML = `
+      <div class="exercise-q">🎉 Exercise Complete! Score: ${currentExercise.score}/${d.exercises.length}</div>
+      <button class="btn btn-primary" onclick="restartExercise('${currentExercise.key}')">Restart</button>`;
+    return;
+  }
+  currentExercise.answered = false;
+  const opts = ex.opts.map((o,i) => `
+    <button class="ex-opt" id="exopt-${i}" onclick="answerEx(${i})">
+      <span class="ex-opt-label">${String.fromCharCode(65+i)}</span>${o}
+    </button>`).join('');
+
+  document.getElementById('tab-exercise').innerHTML = `
+    <div class="exercise-q">Q${currentExercise.idx+1}. ${ex.q}</div>
+    <div class="exercise-opts">${opts}</div>
+    <div class="exercise-feedback" id="exFeedback"></div>
+    <div class="ex-nav">
+      <span class="ex-score">Question ${currentExercise.idx+1} of ${d.exercises.length} · Score: ${currentExercise.score}</span>
+      <button class="btn btn-primary" id="exNext" style="display:none" onclick="nextEx()">Next →</button>
+    </div>`;
+}
+
+function answerEx(chosen) {
+  if (currentExercise.answered) return;
+  currentExercise.answered = true;
+  const d  = DS_DATA[currentExercise.key];
+  const ex = d.exercises[currentExercise.idx];
+  const fb = document.getElementById('exFeedback');
+
+  document.querySelectorAll('.ex-opt').forEach(b => b.style.pointerEvents = 'none');
+  document.getElementById('exopt-' + ex.ans).classList.add('correct');
+
+  if (chosen === ex.ans) {
+    currentExercise.score++;
+    fb.className = 'exercise-feedback show ok';
+    fb.innerHTML = '✓ Correct! ' + ex.exp;
+  } else {
+    document.getElementById('exopt-' + chosen).classList.add('wrong');
+    fb.className = 'exercise-feedback show bad';
+    fb.innerHTML = '✗ Incorrect. ' + ex.exp;
+  }
+
+  document.getElementById('exNext').style.display = 'inline-block';
+  document.querySelector('.ex-score').textContent =
+    `Question ${currentExercise.idx+1} of ${d.exercises.length} · Score: ${currentExercise.score}`;
+}
+
+function nextEx() {
+  currentExercise.idx++;
+  renderExQ(DS_DATA[currentExercise.key]);
+}
+
+function restartExercise(key) {
+  currentExercise = { key, idx:0, score:0, answered:false };
+  renderExQ(DS_DATA[key]);
+}
+</script>
+</body>
